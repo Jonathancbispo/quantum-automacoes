@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -483,14 +483,14 @@
   <script>
     const portfolioProjects = [
       {
-        id: 'gtplan',
-        title: 'GTPLAN — Automação de Compras e Notas Fiscais',
+        id: 'suprimentos',
+        title: 'Quantum Suprimentos — Automação de Compras e Notas Fiscais',
         category: 'Gestão Inteligente de Suprimentos',
         badge: 'ECONOMIA DE TEMPO & ZERO ERROS',
         fullDesc: 'Elimine a conferência manual de planilhas e notas fiscais. O sistema confere automaticamente tudo o que foi pedido contra o que foi entregue, avisa quando um fornecedor atrasa e já escreve o e-mail de cobrança sozinho com Inteligência Artificial.',
-        liveUrl: 'https://gtplan.ai.studio',
-        videoUrl: './portfolio/gtplan.webm',
-        posterUrl: './portfolio/gtplan-1.png',
+        liveUrl: '#portfolio',
+        videoUrl: './portfolio/suprimentos.webm',
+        posterUrl: './portfolio/suprimentos-1.png',
         icon: 'file-spreadsheet',
         metrics: [
           { label: 'Trabalho Manual', value: '-90% Tempo' },
@@ -503,10 +503,10 @@
           'Painel visual simples para a diretoria acompanhar gastos e pendências em tempo real',
         ],
         slides: [
-          { image: './portfolio/gtplan-1.png', title: 'Controle Automático de Entregas', subtitle: 'Veja na hora o que já chegou, o que falta entregar e o que está atrasado' },
-          { image: './portfolio/gtplan-4.png', title: 'Conferência Inteligente com IA', subtitle: 'O sistema lê o pedido e a nota fiscal sozinho, mesmo quando os nomes vêm diferentes' },
-          { image: './portfolio/gtplan-2.png', title: 'Painel Gerencial Claro e Direto', subtitle: 'Gráficos prontos para tomar decisões rápidas e evitar prejuízos no estoque' },
-          { image: './portfolio/gtplan-3.png', title: 'Cobrança de Fornecedores em 1 Clique', subtitle: 'A IA escreve a mensagem de cobrança pronta para você enviar ao fornecedor' },
+          { image: './portfolio/suprimentos-1.png', title: 'Controle Automático de Entregas', subtitle: 'Veja na hora o que já chegou, o que falta entregar e o que está atrasado' },
+          { image: './portfolio/suprimentos-4.png', title: 'Conferência Inteligente com IA', subtitle: 'O sistema lê o pedido e a nota fiscal sozinho, mesmo quando os nomes vêm diferentes' },
+          { image: './portfolio/suprimentos-2.png', title: 'Painel Gerencial Claro e Direto', subtitle: 'Gráficos prontos para tomar decisões rápidas e evitar prejuízos no estoque' },
+          { image: './portfolio/suprimentos-3.png', title: 'Cobrança de Fornecedores em 1 Clique', subtitle: 'A IA escreve a mensagem de cobrança pronta para você enviar ao fornecedor' },
         ]
       },
       {
@@ -759,7 +759,7 @@
     };
 
     const quickNeedButtons = [
-      { label: '📊 Automatizar Planilhas, Compras e Notas (GTPLAN)', value: 'Quero automatizar planilhas, compras e conferência de notas fiscais (estilo GTPLAN)' },
+      { label: '📊 Automatizar Planilhas, Compras e Notas', value: 'Quero automatizar planilhas, compras e conferência de notas fiscais' },
       { label: '🛡️ Auditoria de Documentos e Reembolsos com IA (AuditMed)', value: 'Quero automatizar a auditoria de documentos, recibos ou reembolsos com IA (estilo AuditMed)' },
       { label: '🤖 Agente de IA para Atendimento 24h (WhatsApp/Site)', value: 'Quero um Agente de IA personalizado para atender meus clientes 24h' },
       { label: '💻 Sistema Web ou Site de Alta Conversão', value: 'Quero criar um Sistema Web sob medida ou Site Profissional de Alta Conversão' },
@@ -945,11 +945,11 @@
         `;
       }
 
-      // GTPLAN / Compras / Planilhas / Notas
-      if (lower.includes('gtplan') || lower.includes('planilha') || lower.includes('nota') || lower.includes('compra') || lower.includes('fornecedor')) {
+      // suprimentos / Compras / Planilhas / Notas
+      if (lower.includes('planilha') || lower.includes('nota') || lower.includes('compra') || lower.includes('fornecedor')) {
         return `
           📊 <strong>Automação de Planilhas, Compras e Notas Fiscais:</strong><br/>
-          Assim como fizemos no sistema <strong>GTPLAN</strong> do nosso portfólio, nós criamos uma solução que cruza pedidos de compra e notas fiscais em segundos, identifica entregas pendentes e até redige a cobrança para fornecedores atrasados automaticamente com IA!<br/><br/>
+          Assim como fizemos no nosso sistema <strong>Quantum Suprimentos</strong> do portfólio, nós criamos uma solução que cruza pedidos de compra e notas fiscais em segundos, identifica entregas pendentes e até redige a cobrança para fornecedores atrasados automaticamente com IA!<br/><br/>
           🔌 Integra direto com o seu Excel, PDFs, e-mails ou ERP atual, reduzindo em até <strong>90% o trabalho manual</strong>.
         `;
       }
