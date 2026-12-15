@@ -612,9 +612,9 @@
   </footer>
 
   <!-- FLOATING MAX AI AGENT LAUNCHER & CHAT WIDGET -->
-  <div id="max-launcher-wrap" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2.5">
+  <div id="max-launcher-wrap" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-2.5">
     <!-- Welcome Callout Bubble -->
-    <div id="max-welcome-bubble" onclick="openMaxChat()" class="cursor-pointer bg-[#140b29]/95 backdrop-blur-xl border border-[#a78bfa]/50 rounded-2xl px-4 py-3 shadow-[0_12px_35px_rgba(0,0,0,0.7),0_0_25px_rgba(139,92,246,0.3)] max-w-[270px] transition-all hover:border-[#FFD700]">
+    <div id="max-welcome-bubble" onclick="openMaxChat()" class="max-sm:hidden cursor-pointer bg-[#140b29]/95 backdrop-blur-xl border border-[#a78bfa]/50 rounded-2xl px-4 py-3 shadow-[0_12px_35px_rgba(0,0,0,0.7),0_0_25px_rgba(139,92,246,0.3)] max-w-[270px] transition-all hover:border-[#FFD700]">
       <div class="flex items-center justify-between gap-2 mb-1">
         <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#FFD700] uppercase tracking-wider">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
@@ -626,11 +626,11 @@
     </div>
 
     <!-- Floating Trigger Button -->
-    <button type="button" onclick="toggleMaxChat()" id="max-fab-btn" class="group relative flex items-center gap-3 pl-3 pr-5 py-2.5 rounded-full bg-gradient-to-r from-[#6B2FBE] via-[#7c3aed] to-[#5b21b6] border-2 border-[#FFD700]/70 text-white shadow-[0_0_30px_rgba(139,92,246,0.65)] hover:scale-105 transition-all cursor-pointer">
+    <button type="button" onclick="toggleMaxChat()" id="max-fab-btn" aria-label="Falar com o Max (IA)" class="group relative flex items-center gap-3 p-1.5 sm:pl-3 sm:pr-5 sm:py-2.5 rounded-full bg-gradient-to-r from-[#6B2FBE] via-[#7c3aed] to-[#5b21b6] border-2 border-[#FFD700]/70 text-white shadow-[0_0_30px_rgba(139,92,246,0.65)] hover:scale-105 transition-all cursor-pointer">
       <div class="relative w-11 h-11 rounded-full bg-[#0d071b] border border-[#a78bfa]/50 flex items-center justify-center overflow-hidden">
         <img src="./logo-shield.png" alt="Max IA" class="w-8 h-8 object-contain" />
       </div>
-      <div class="text-left">
+      <div class="hidden sm:block text-left">
         <div class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span class="text-[10px] font-mono uppercase tracking-wider text-[#FFD700] font-bold">Online Agora</span>
