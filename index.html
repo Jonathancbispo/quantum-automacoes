@@ -23,6 +23,30 @@
   <meta name="twitter:description" content="Agentes de IA que atendem, vendem e conferem documentos pela sua empresa, 24h por dia. Diagnóstico gratuito." />
   <meta name="twitter:image" content="https://quantumautomacao.com.br/og-image.png" />
   <meta name="theme-color" content="#070412" />
+  <link rel="canonical" href="https://quantumautomacao.com.br/" />
+
+  <!-- Dados da empresa para o Google (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Quantum Automações",
+    "description": "Agentes de IA personalizados, automação de processos e sistemas inteligentes sob medida para empresas.",
+    "url": "https://quantumautomacao.com.br/",
+    "logo": "https://quantumautomacao.com.br/logo-shield.png",
+    "image": "https://quantumautomacao.com.br/og-image.png",
+    "telephone": "+55-11-99461-7479",
+    "areaServed": { "@type": "Country", "name": "Brasil" },
+    "availableLanguage": "pt-BR",
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "knowsAbout": ["Agentes de IA", "Automação de processos", "Chatbots para WhatsApp", "Inteligência Artificial", "Sistemas web sob medida"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -668,7 +692,7 @@
                 </button>
               </div>
               <div id="slide-wrap-${p.id}" class="w-full h-full relative hidden">
-                <img id="slide-img-${p.id}" src="${p.slides[0].image}" class="w-full h-full object-cover object-top" />
+                <img id="slide-img-${p.id}" src="${p.slides[0].image}" alt="Tela do sistema ${p.title}: ${p.slides[0].title}" loading="lazy" class="w-full h-full object-cover object-top" />
                 <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/90 to-transparent p-4 pt-10">
                   <div id="slide-step-${p.id}" class="text-xs font-mono text-[#FFD700] uppercase">Tela 1 de 4 • Dados Protegidos (LGPD)</div>
                   <div id="slide-title-${p.id}" class="text-sm sm:text-base font-bold text-white">${p.slides[0].title}</div>
@@ -781,7 +805,9 @@
       if (!proj) return;
       switchMode(id, 'slides');
       const s = proj.slides[idx];
-      document.getElementById('slide-img-' + id).src = s.image;
+      const slideImg = document.getElementById('slide-img-' + id);
+      slideImg.src = s.image;
+      slideImg.alt = `Tela do sistema ${proj.title}: ${s.title}`;
       document.getElementById('slide-step-' + id).textContent = `Tela ${idx + 1} de 4 • Dados Protegidos (LGPD)`;
       document.getElementById('slide-title-' + id).textContent = s.title;
       document.getElementById('slide-sub-' + id).textContent = s.subtitle;
@@ -867,7 +893,7 @@
         wrap.className = 'flex items-start gap-2.5';
         wrap.innerHTML = `
           <div class="w-7 h-7 rounded-xl bg-[#1a0d36] border border-[#a78bfa]/40 flex items-center justify-center shrink-0 mt-0.5">
-            <img src="./logo-shield.png" class="w-5 h-5 object-contain" />
+            <img src="./logo-shield.png" alt="Max" class="w-5 h-5 object-contain" />
           </div>
           <div class="bg-[#180d32] border border-[#8b5cf6]/30 text-slate-100 rounded-2xl rounded-tl-sm px-4 py-3 max-w-[85%] leading-relaxed shadow-md">
             ${htmlText}
@@ -893,7 +919,7 @@
       wrap.className = 'flex items-center gap-2.5';
       wrap.innerHTML = `
         <div class="w-7 h-7 rounded-xl bg-[#1a0d36] border border-[#a78bfa]/40 flex items-center justify-center shrink-0">
-          <img src="./logo-shield.png" class="w-5 h-5 object-contain" />
+          <img src="./logo-shield.png" alt="Max" class="w-5 h-5 object-contain" />
         </div>
         <div class="bg-[#180d32] border border-[#8b5cf6]/25 text-[#c4b5fd] rounded-2xl px-4 py-2.5 text-xs flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-[#FFD700] animate-bounce"></span>
