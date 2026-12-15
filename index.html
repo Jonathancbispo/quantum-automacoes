@@ -686,7 +686,7 @@
             <!-- Video / Slide Container -->
             <div class="relative aspect-video bg-[#07050c] overflow-hidden border-b border-[#6B2FBE]/15">
               <div id="video-wrap-${p.id}" class="w-full h-full relative">
-                <video id="vid-${p.id}" src="${p.videoUrl}" poster="${p.posterUrl}" controls autoplay muted loop playsinline class="w-full h-full object-cover"></video>
+                <video id="vid-${p.id}" src="${p.videoUrl}" poster="${p.posterUrl}" controls muted loop playsinline preload="none" class="w-full h-full object-cover"></video>
                 <button onclick="toggleAudio('${p.id}')" id="audio-btn-${p.id}" class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-lg bg-[#0A0A0A]/90 hover:bg-[#6B2FBE] text-white border border-[#FFD700]/60 transition-all cursor-pointer">
                   <span>🔊 Ouvir Apresentação</span>
                 </button>
@@ -754,6 +754,28 @@
         `;
       }).join('');
       lucide.createIcons();
+      setupPortfolioVideoLoading();
+    }
+
+    // Os vídeos do portfólio só baixam e tocam quando aparecem na tela
+    // (antes, os 5 vídeos, cerca de 27 MB, baixavam todos ao abrir o site).
+    function setupPortfolioVideoLoading() {
+      const videos = portfolioProjects.map(p => document.getElementById('vid-' + p.id)).filter(Boolean);
+      if (!('IntersectionObserver' in window)) {
+        videos.forEach(v => { v.preload = 'auto'; v.play().catch(() => {}); });
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const v = entry.target;
+          if (entry.isIntersecting) {
+            v.play().catch(() => {});
+          } else if (!v.paused) {
+            v.pause();
+          }
+        });
+      }, { threshold: 0.35 });
+      videos.forEach(v => observer.observe(v));
     }
 
     function toggleAudio(id) {
