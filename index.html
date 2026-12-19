@@ -203,6 +203,21 @@
   </section>
 
   <!-- PORTFOLIO SECTION (WITH NARRATED VIDEOS + TECH MUSIC + LGPD) -->
+  <style>
+      .qcat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:0 auto 12px;max-width:1000px}
+      .qcat{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;border-radius:18px;background:#0f0a1a;border:1px solid rgba(107,47,190,.35);color:#e5e7eb;cursor:pointer;transition:border-color .2s,background .2s,transform .2s;font-family:inherit}
+      .qcat:hover{border-color:#FFD700;transform:translateY(-2px)}
+      .qcat:focus-visible{outline:3px solid #FFD700;outline-offset:2px}
+      .qcat[aria-expanded="true"]{border-color:#FFD700;background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(107,47,190,.18))}
+      .qcat-ico{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(107,47,190,.25);border:1px solid rgba(107,47,190,.45);color:#FFD700}
+      .qcat-txt{flex:1;min-width:0}
+      .qcat-name{display:block;font-weight:700;font-size:16px;color:#fff;line-height:1.25}
+      .qcat-sub{display:block;font-size:13px;color:#9ca3af;margin-top:3px;line-height:1.35}
+      .qcat-count{flex:none;font-size:12px;font-weight:700;color:#FFD700;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);border-radius:999px;padding:4px 10px}
+      .qcat-hint{text-align:center;color:#9ca3af;font-size:14px;margin:8px 0 0}
+      .qcat-panel{margin-top:32px}
+      .qcat-panel[hidden]{display:none}
+    </style>
   <section id="portfolio" class="relative z-10 py-20 sm:py-28">
     <div class="absolute inset-0 -z-10 pointer-events-none bg-gradient-to-b from-transparent via-[#160834]/40 to-transparent"></div>
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6">
@@ -221,8 +236,12 @@
         </p>
       </div>
 
-      <!-- Portfolio Cards Container rendered dynamically -->
-      <div id="portfolio-grid" class="grid lg:grid-cols-2 gap-8 sm:gap-10"></div>
+      <!-- Categorias: os projetos só aparecem depois do clique -->
+      <div id="portfolio-cats" class="qcat-grid" role="group" aria-label="Categorias de projetos"></div>
+      <p class="qcat-hint" id="portfolio-hint">Escolha uma categoria para ver os projetos.</p>
+      <div id="portfolio-panel" class="qcat-panel" hidden>
+        <div id="portfolio-grid" class="grid lg:grid-cols-2 gap-8 sm:gap-10"></div>
+      </div>
     </div>
   </section>
 
@@ -311,11 +330,7 @@
   <!-- AGENTES POR SEGMENTO (vídeos dos agentes por nicho) -->
   <section id="segmentos" class="relative z-10 py-20 sm:py-28">
     <style>
-      #segmentos .nch-chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:28px;scrollbar-width:none}
-      #segmentos .nch-chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(107,47,190,.45);background:#0f0a1a;color:#d1d5db;font:600 14px Inter,sans-serif;cursor:pointer;transition:all .2s}
-      #segmentos .nch-chip:hover{border-color:#FFD700;color:#fff}
-      #segmentos .nch-chip[aria-pressed="true"]{background:linear-gradient(90deg,#FFD700,#FFC200);color:#0A0A0A;border-color:#FFD700}
-      #segmentos .nch-chip:focus-visible,#segmentos .nch-cta:focus-visible{outline:3px solid #FFD700;outline-offset:2px}
+      #segmentos .nch-cta:focus-visible{outline:3px solid #FFD700;outline-offset:2px}
       #segmentos .nch-group{margin-bottom:48px}
       #segmentos .nch-group[hidden]{display:none}
       #segmentos .nch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
@@ -342,14 +357,30 @@
           Escolha o seu segmento e veja o agente atendendo no WhatsApp. Ele responde 24 horas e chama a sua equipe quando precisa de uma pessoa.
         </p>
       </div>
-      <div class="nch-chips" role="toolbar" aria-label="Filtrar agentes por segmento">
-        <button type="button" class="nch-chip" id="nch-chip-todos" data-cat="todos" aria-pressed="true">Todos</button>
-        <button type="button" class="nch-chip" id="nch-chip-beleza" data-cat="beleza" aria-pressed="false">Beleza e bem-estar</button>
-        <button type="button" class="nch-chip" id="nch-chip-comida" data-cat="comida" aria-pressed="false">Comida e bebida</button>
-        <button type="button" class="nch-chip" id="nch-chip-comercio" data-cat="comercio" aria-pressed="false">Comércio</button>
-        <button type="button" class="nch-chip" id="nch-chip-servicos" data-cat="servicos" aria-pressed="false">Serviços</button>
+      <div class="qcat-grid nch-cats" role="group" aria-label="Escolha o seu segmento">
+        <button type="button" class="qcat nch-cat" data-cat="beleza" aria-expanded="false">
+          <span class="qcat-ico"><i data-lucide="sparkles" class="w-5 h-5"></i></span>
+          <span class="qcat-txt"><span class="qcat-name">Beleza e bem-estar</span><span class="qcat-sub">Salão, barbearia, clínica e pet shop</span></span>
+          <span class="qcat-count">4 agentes</span>
+        </button>
+        <button type="button" class="qcat nch-cat" data-cat="comida" aria-expanded="false">
+          <span class="qcat-ico"><i data-lucide="utensils" class="w-5 h-5"></i></span>
+          <span class="qcat-txt"><span class="qcat-name">Comida e bebida</span><span class="qcat-sub">Adega e restaurante</span></span>
+          <span class="qcat-count">2 agentes</span>
+        </button>
+        <button type="button" class="qcat nch-cat" data-cat="comercio" aria-expanded="false">
+          <span class="qcat-ico"><i data-lucide="shopping-bag" class="w-5 h-5"></i></span>
+          <span class="qcat-txt"><span class="qcat-name">Comércio</span><span class="qcat-sub">Loja de roupas</span></span>
+          <span class="qcat-count">1 agente</span>
+        </button>
+        <button type="button" class="qcat nch-cat" data-cat="servicos" aria-expanded="false">
+          <span class="qcat-ico"><i data-lucide="briefcase" class="w-5 h-5"></i></span>
+          <span class="qcat-txt"><span class="qcat-name">Serviços</span><span class="qcat-sub">Contabilidade e oficina mecânica</span></span>
+          <span class="qcat-count">2 agentes</span>
+        </button>
       </div>
-      <div class="nch-group" data-cat="beleza">
+      <p class="qcat-hint" id="nch-hint">Escolha um segmento para ver os agentes.</p>
+      <div class="nch-group qcat-panel" data-cat="beleza" hidden>
         <h3 class="font-display font-bold text-2xl text-white mb-1 nch-h3">Beleza e bem-estar</h3>
         <p class="text-sm sm:text-base text-gray-400 nch-desc">Negócios que vivem de agenda cheia e de cliente que volta.</p>
         <div class="nch-grid">
@@ -391,7 +422,7 @@
           </article>
         </div>
       </div>
-      <div class="nch-group" data-cat="comida">
+      <div class="nch-group qcat-panel" data-cat="comida" hidden>
         <h3 class="font-display font-bold text-2xl text-white mb-1 nch-h3">Comida e bebida</h3>
         <p class="text-sm sm:text-base text-gray-400 nch-desc">Pedido pelo WhatsApp, mesmo no horário de pico.</p>
         <div class="nch-grid">
@@ -415,7 +446,7 @@
           </article>
         </div>
       </div>
-      <div class="nch-group" data-cat="comercio">
+      <div class="nch-group qcat-panel" data-cat="comercio" hidden>
         <h3 class="font-display font-bold text-2xl text-white mb-1 nch-h3">Comércio</h3>
         <p class="text-sm sm:text-base text-gray-400 nch-desc">Vendedor que nunca deixa conversa sem resposta.</p>
         <div class="nch-grid">
@@ -430,7 +461,7 @@
           </article>
         </div>
       </div>
-      <div class="nch-group" data-cat="servicos">
+      <div class="nch-group qcat-panel" data-cat="servicos" hidden>
         <h3 class="font-display font-bold text-2xl text-white mb-1 nch-h3">Serviços</h3>
         <p class="text-sm sm:text-base text-gray-400 nch-desc">Menos tempo no telefone, mais tempo no trabalho.</p>
         <div class="nch-grid">
@@ -460,14 +491,23 @@
       (function () {
         var sec = document.getElementById('segmentos');
         if (!sec) return;
-        var chips = sec.querySelectorAll('.nch-chip');
+        var cats = sec.querySelectorAll('.nch-cat');
         var groups = sec.querySelectorAll('.nch-group');
-        sec.querySelector('.nch-chips').addEventListener('click', function (ev) {
-          var b = ev.target.closest('.nch-chip');
+        var hint = document.getElementById('nch-hint');
+        var active = null;
+        sec.querySelector('.nch-cats').addEventListener('click', function (ev) {
+          var b = ev.target.closest('.nch-cat');
           if (!b) return;
           var cat = b.getAttribute('data-cat');
-          chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
-          groups.forEach(function (g) { g.hidden = cat !== 'todos' && g.getAttribute('data-cat') !== cat; });
+          active = active === cat ? null : cat;
+          cats.forEach(function (c) { c.setAttribute('aria-expanded', String(c.getAttribute('data-cat') === active)); });
+          groups.forEach(function (g) {
+            var show = g.getAttribute('data-cat') === active;
+            if (!show) g.querySelectorAll('video').forEach(function (v) { v.pause(); });
+            g.hidden = !show;
+          });
+          hint.hidden = !!active;
+          if (active) sec.querySelector('.nch-group[data-cat="' + active + '"]').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         sec.addEventListener('play', function (ev) {
           sec.querySelectorAll('video').forEach(function (v) { if (v !== ev.target) v.pause(); });
@@ -852,6 +892,7 @@
     const portfolioProjects = [
       {
         id: 'suprimentos',
+        grupo: 'gestao',
         title: 'Quantum Suprimentos — Automação de Compras e Notas Fiscais',
         category: 'Gestão Inteligente de Suprimentos',
         badge: 'ECONOMIA DE TEMPO & ZERO ERROS',
@@ -879,6 +920,7 @@
       },
       {
         id: 'auditmed',
+        grupo: 'gestao',
         title: 'AuditMed Ultra — Auditoria Automática de Reembolsos',
         category: 'Agente de IA para Saúde & Financeiro',
         badge: 'COMBATE A FRAUDES & AGILIDADE',
@@ -906,6 +948,7 @@
       },
       {
         id: 'disciplina',
+        grupo: 'produtividade',
         title: 'Disciplina Dev — Mentor de IA & Gestão de Projetos',
         category: 'Plataforma de Produtividade & Negócios',
         badge: 'DO PLANEJAMENTO À EXECUÇÃO',
@@ -933,6 +976,7 @@
       },
       {
         id: 'psianapaula',
+        grupo: 'sites',
         title: 'Plataforma Clínica Online — Captação & Agendamento',
         category: 'Site Profissional de Alta Conversão',
         badge: 'ATRAÇÃO DE CLIENTES 24H',
@@ -959,6 +1003,7 @@
         ]      },
       {
         id: 'andressa',
+        grupo: 'sites',
         title: 'Studio de Estética & Beleza — Orçamento Interativo & Agendamento',
         category: 'Plataforma de Vendas & Beleza',
         badge: 'ORÇAMENTO AUTOMÁTICO NO SITE',
@@ -986,9 +1031,41 @@
       }
     ];
 
+    const portfolioCategories = [
+      { id: 'gestao', name: 'Gestão, compras e auditoria', sub: 'Sistemas que conferem notas, pedidos e reembolsos com IA', icon: 'bar-chart-3' },
+      { id: 'produtividade', name: 'Produtividade e projetos', sub: 'Metas, planejamento e equipe com um mentor de IA', icon: 'brain-circuit' },
+      { id: 'sites', name: 'Sites e agendamento online', sub: 'Sites que atraem clientes, fazem orçamento e agendam', icon: 'globe' }
+    ];
+    let portfolioActiveCat = null;
+
+    function renderPortfolioCategories() {
+      const box = document.getElementById('portfolio-cats');
+      box.innerHTML = portfolioCategories.map(c => {
+        const n = portfolioProjects.filter(p => p.grupo === c.id).length;
+        return `<button type="button" class="qcat" data-cat="${c.id}" aria-expanded="false" aria-controls="portfolio-panel">
+          <span class="qcat-ico"><i data-lucide="${c.icon}" class="w-5 h-5"></i></span>
+          <span class="qcat-txt"><span class="qcat-name">${c.name}</span><span class="qcat-sub">${c.sub}</span></span>
+          <span class="qcat-count">${n} ${n === 1 ? 'projeto' : 'projetos'}</span>
+        </button>`;
+      }).join('');
+      box.addEventListener('click', (ev) => {
+        const b = ev.target.closest('.qcat');
+        if (!b) return;
+        const cat = b.getAttribute('data-cat');
+        portfolioActiveCat = portfolioActiveCat === cat ? null : cat;
+        box.querySelectorAll('.qcat').forEach(x => x.setAttribute('aria-expanded', String(x.getAttribute('data-cat') === portfolioActiveCat)));
+        const panel = document.getElementById('portfolio-panel');
+        document.getElementById('portfolio-hint').hidden = !!portfolioActiveCat;
+        if (!portfolioActiveCat) { panel.hidden = true; document.getElementById('portfolio-grid').innerHTML = ''; return; }
+        renderPortfolio();
+        panel.hidden = false;
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
     function renderPortfolio() {
       const grid = document.getElementById('portfolio-grid');
-      grid.innerHTML = portfolioProjects.map((p) => {
+      grid.innerHTML = portfolioProjects.filter(p => p.grupo === portfolioActiveCat).map((p) => {
         const waText = encodeURIComponent(`Olá! Vi a demonstração do projeto "${p.title}" no site da Quantum Automação e quero uma solução parecida para o meu negócio.`);
         return `
         <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/25 rounded-3xl overflow-hidden hover:border-[#6B2FBE]/60 transition-all duration-500 flex flex-col justify-between shadow-[0_10px_40px_rgba(0,0,0,0.6)]">
@@ -1618,7 +1695,8 @@
       requestAnimationFrame(drawNeuroNetwork);
     }
 
-    renderPortfolio();
+    renderPortfolioCategories();
+    lucide.createIcons();
     drawNeuroNetwork();
   </script>
 </body>
