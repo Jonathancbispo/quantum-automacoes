@@ -104,6 +104,7 @@
           Portfólio em Ação
         </a>
         <a href="#agentes" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">Agentes de IA</a>
+        <a href="#segmentos" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">Por Segmento</a>
         <a href="#solucoes" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">Soluções</a>
         <a href="#como-funciona" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">Como Funciona</a>
         <a href="#faq" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">FAQ</a>
@@ -306,6 +307,175 @@
       </div>
     </div>
   </section>
+
+  <!-- AGENTES POR SEGMENTO (vídeos dos agentes por nicho) -->
+  <section id="segmentos" class="relative z-10 py-20 sm:py-28">
+    <style>
+      #segmentos .nch-chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:28px;scrollbar-width:none}
+      #segmentos .nch-chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(107,47,190,.45);background:#0f0a1a;color:#d1d5db;font:600 14px Inter,sans-serif;cursor:pointer;transition:all .2s}
+      #segmentos .nch-chip:hover{border-color:#FFD700;color:#fff}
+      #segmentos .nch-chip[aria-pressed="true"]{background:linear-gradient(90deg,#FFD700,#FFC200);color:#0A0A0A;border-color:#FFD700}
+      #segmentos .nch-chip:focus-visible,#segmentos .nch-cta:focus-visible{outline:3px solid #FFD700;outline-offset:2px}
+      #segmentos .nch-group{margin-bottom:48px}
+      #segmentos .nch-group[hidden]{display:none}
+      #segmentos .nch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
+      #segmentos .nch-card{display:flex;flex-direction:column;background:#0f0a1a;border:1px solid rgba(107,47,190,.25);border-radius:20px;overflow:hidden;transition:border-color .2s}
+      #segmentos .nch-card:hover{border-color:rgba(107,47,190,.7)}
+      #segmentos .nch-vid{aspect-ratio:9/16;max-height:520px;background:#070412}
+      #segmentos .nch-vid video{width:100%;height:100%;object-fit:contain;display:block}
+      #segmentos .nch-body{display:flex;flex-direction:column;gap:10px;padding:20px;flex:1}
+      #segmentos .nch-pain{color:#FFD700;font-weight:600;font-size:15px}
+      #segmentos .nch-body ul{margin:0;padding-left:18px;color:#9ca3af;font-size:14px;line-height:1.6;list-style:disc}
+      #segmentos .nch-cta{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;background:linear-gradient(90deg,#7c3aed,#6d28d9);border:1px solid rgba(167,139,250,.35);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+      #segmentos .nch-head{margin-bottom:40px}
+      #segmentos .nch-desc{margin:0 0 24px}
+      @media(min-width:640px){#segmentos .nch-h3{font-size:1.875rem;line-height:2.25rem}}
+      #segmentos .nch-note{color:#6b7280;font-size:13px;text-align:center;margin-top:8px}
+    </style>
+    <div class="absolute inset-0 -z-10 pointer-events-none bg-gradient-to-b from-transparent via-[#160834]/40 to-transparent"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <div class="text-center mb-4 nch-head">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white mb-4">
+          Um agente para o <span class="text-[#FFD700]">seu tipo de negócio</span>
+        </h2>
+        <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">
+          Escolha o seu segmento e veja o agente atendendo no WhatsApp. Ele responde 24 horas e chama a sua equipe quando precisa de uma pessoa.
+        </p>
+      </div>
+      <div class="nch-chips" role="toolbar" aria-label="Filtrar agentes por segmento">
+        <button type="button" class="nch-chip" id="nch-chip-todos" data-cat="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="nch-chip" id="nch-chip-beleza" data-cat="beleza" aria-pressed="false">Beleza e bem-estar</button>
+        <button type="button" class="nch-chip" id="nch-chip-comida" data-cat="comida" aria-pressed="false">Comida e bebida</button>
+        <button type="button" class="nch-chip" id="nch-chip-comercio" data-cat="comercio" aria-pressed="false">Comércio</button>
+        <button type="button" class="nch-chip" id="nch-chip-servicos" data-cat="servicos" aria-pressed="false">Serviços</button>
+      </div>
+      <div class="nch-group" data-cat="beleza">
+        <h3 class="font-display font-bold text-2xl text-white mb-1 nch-h3">Beleza e bem-estar</h3>
+        <p class="text-sm sm:text-base text-gray-400 nch-desc">Negócios que vivem de agenda cheia e de cliente que volta.</p>
+        <div class="nch-grid">
+          <article class="nch-card">
+            <div class="nch-vid"><video controls playsinline preload="none" poster="./agentes/01-salao-de-beleza.jpg" aria-label="Vídeo do agente de IA para Salão de beleza"><source src="./agentes/01-salao-de-beleza.mp4" type="video/mp4"></video></div>
+            <div class="nch-body">
+              <h4 class="font-display font-bold text-xl text-white">Salão de beleza</h4>
+              <p class="nch-pain">Horário cancelado vira horário vendido.</p>
+              <ul><li>Marca e remarca a qualquer hora</li><li>Lembrete com confirmação</li><li>Encaixe pela lista de espera</li><li>Chama de volta quem sumiu</li></ul>
+              <a class="nch-cta" href="https://wa.me/5511994617479?text=Ol%C3%A1%21%20Quero%20o%20agente%20de%20IA%20para%20o%20meu%20sal%C3%A3o%20de%20beleza." target="_blank" rel="noopener noreferrer">Quero este agente</a>
+            </div>
+          </article>
+          <article class="nch-card">
+            <div class="nch-vid"><video controls playsinline preload="none" poster="./agentes/02-barbearia.jpg" aria-label="Vídeo do agente de IA para Barbearia"><source src="./agentes/02-barbearia.mp4" type="video/mp4"></video></div>
+            <div class="nch-body">
+              <h4 class="font-display font-bold text-xl text-white">Barbearia</h4>
+              <p class="nch-pain">O agente lembra o próximo corte antes do cliente.</p>
+              <ul><li>Lembrete do próximo corte</li><li>Agenda por barbeiro</li><li>Plano mensal de cortes</li><li>Confirmação automática</li></ul>
+              <a class="nch-cta" href="https://wa.me/5511994617479?text=Ol%C3%A1%21%20Quero%20o%20agente%20de%20IA%20para%20a%20minha%20barbearia." target="_blank" rel="noopener noreferrer">Quero este agente</a>
+            </div>
+          </article>
+          <article class="nch-card">
+            <div class="nch-vid"><video controls playsinline preload="none" poster="./agentes/03-clinica.jpg" aria-label="Vídeo do agente de IA para Clínicas"><source src="./agentes/03-clinica.mp4" type="video/mp4"></video></div>
+            <div class="nch-body">
+              <h4 class="font-display font-bold text-xl text-white">Clínicas</h4>
+              <p class="nch-pain">Consultas confirmadas sem a recepção ligar.</p>
+              <ul><li>Confirma e remarca consultas</li><li>Pré-cadastro e convênio</li><li>Nunca dá orientação clínica</li><li>Dados de saúde protegidos</li></ul>
+              <a class="nch-cta" href="https://wa.me/5511994617479?text=Ol%C3%A1%21%20Quero%20o%20agente%20de%20IA%20para%20a%20minha%20cl%C3%ADnica." target="_blank" rel="noopener noreferrer">Quero este agente</a>
+            </div>
+          </article>
+          <article class="nch-card">
+            <div class="nch-vid"><video controls playsinline preload="none" poster="./agentes/04-pet-shop.jpg" aria-label="Vídeo do agente de IA para Pet shop"><source src="./agentes/04-pet-shop.mp4" type="video/mp4"></video></div>
+            <div class="nch-body">
+              <h4 class="font-display font-bold text-xl text-white">Pet shop</h4>
+              <p class="nch-pain">Aviso de pet pronto e próximo banho já marcado.</p>
+              <ul><li>Agenda banho e tosa</li><li>Aviso de pet pronto</li><li>Lembrete do próximo banho</li><li>Preço por porte na hora</li></ul>
+              <a class="nch-cta" href="https://wa.me/5511994617479?text=Ol%C3%A1%21%20Quero%20o%20agente%20de%20IA%20para%20o%20meu%20pet%20shop." target="_blank" rel="noopener noreferrer">Quero este agente</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="nch-group" data-cat="comida">
+        <h3 class="font-display font-bold text-2xl text-white mb-1 nch-h3">Comida e bebida</h3>
+        <p class="text-sm sm:text-base text-gray-400 nch-desc">Pedido pelo WhatsApp, mesmo no horário de pico.</p>
+        <div class="nch-grid">
+          <article class="nch-card">
+            <div class="nch-vid"><video controls playsinline preload="none" poster="./agentes/05-adega.jpg" aria-label="Vídeo do agente de IA para Adega"><source src="./agentes/05-adega.mp4" type="video/mp4"></video></div>
+            <div class="nch-body">
+              <h4 class="font-display font-bold text-xl text-white">Adega</h4>
+              <p class="nch-pain">O pedido entra mesmo com a equipe ocupada.</p>
+              <ul><li>Cardápio ligado ao estoque</li><li>Confirma a maioridade</li><li>Taxa de entrega por bairro</li><li>Pedido direto para a equipe</li></ul>
+              <a class="nch-cta" href="https://wa.me/5511994617479?text=Ol%C3%A1%21%20Quero%20o%20agente%20de%20IA%20para%20a%20minha%20adega." target="_blank" rel="noopener noreferrer">Quero este agente</a>
+            </div>
+          </article>
+          <article class="nch-card">
+            <div class="nch-vid"><video controls playsinline preload="none" poster="./agentes/06-restaurante.jpg" aria-label="Vídeo do agente de IA para Restaurante e lanchonete"><source src="./agentes/06-restaurante.mp4" type="video/mp4"></video></div>
+            <div class="nch-body">
+              <h4 class="font-display font-bold text-xl text-white">Restaurante e lanchonete</h4>
+              <p class="nch-pain">Pedido no seu canal, sem comissão de aplicativo.</p>
+              <ul><li>Cardápio do dia no WhatsApp</li><li>Pedido completo, sem erro</li><li>Aviso de saída para entrega</li><li>Canal próprio</li></ul>
+              <a class="nch-cta" href="https://wa.me/5511994617479?text=Ol%C3%A1%21%20Quero%20o%20agente%20de%20IA%20para%20o%20meu%20restaurante." target="_blank" rel="noopener noreferrer">Quero este agente</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="nch-group" data-cat="comercio">
+        <h3 class="font-display font-bold text-2xl text-white mb-1 nch-h3">Comércio</h3>
+        <p class="text-sm sm:text-base text-gray-400 nch-desc">Vendedor que nunca deixa conversa sem resposta.</p>
+        <div class="nch-grid">
+          <article class="nch-card">
+            <div class="nch-vid"><video controls playsinline preload="none" poster="./agentes/07-loja-de-roupas.jpg" aria-label="Vídeo do agente de IA para Loja de roupas"><source src="./agentes/07-loja-de-roupas.mp4" type="video/mp4"></video></div>
+            <div class="nch-body">
+              <h4 class="font-display font-bold text-xl text-white">Loja de roupas</h4>
+              <p class="nch-pain">“Tem no M?” respondido em segundos, com a peça reservada.</p>
+              <ul><li>Consulta tamanho e cor</li><li>Reserva a peça</li><li>Avisa quando a reposição chega</li><li>Explica a política de troca</li></ul>
+              <a class="nch-cta" href="https://wa.me/5511994617479?text=Ol%C3%A1%21%20Quero%20o%20agente%20de%20IA%20para%20a%20minha%20loja%20de%20roupas." target="_blank" rel="noopener noreferrer">Quero este agente</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="nch-group" data-cat="servicos">
+        <h3 class="font-display font-bold text-2xl text-white mb-1 nch-h3">Serviços</h3>
+        <p class="text-sm sm:text-base text-gray-400 nch-desc">Menos tempo no telefone, mais tempo no trabalho.</p>
+        <div class="nch-grid">
+          <article class="nch-card">
+            <div class="nch-vid"><video controls playsinline preload="none" poster="./agentes/08-contabilidade.jpg" aria-label="Vídeo do agente de IA para Escritório de contabilidade"><source src="./agentes/08-contabilidade.mp4" type="video/mp4"></video></div>
+            <div class="nch-body">
+              <h4 class="font-display font-bold text-xl text-white">Escritório de contabilidade</h4>
+              <p class="nch-pain">Documentos do mês chegando antes do prazo.</p>
+              <ul><li>Lista do que falta por cliente</li><li>Lembretes até o prazo</li><li>Guias entregues com confirmação</li><li>Dúvidas comuns respondidas 24h</li></ul>
+              <a class="nch-cta" href="https://wa.me/5511994617479?text=Ol%C3%A1%21%20Quero%20o%20agente%20de%20IA%20para%20o%20meu%20escrit%C3%B3rio%20de%20contabilidade." target="_blank" rel="noopener noreferrer">Quero este agente</a>
+            </div>
+          </article>
+          <article class="nch-card">
+            <div class="nch-vid"><video controls playsinline preload="none" poster="./agentes/09-oficina-mecanica.jpg" aria-label="Vídeo do agente de IA para Oficina mecânica"><source src="./agentes/09-oficina-mecanica.mp4" type="video/mp4"></video></div>
+            <div class="nch-body">
+              <h4 class="font-display font-bold text-xl text-white">Oficina mecânica</h4>
+              <p class="nch-pain">O agente responde, o mecânico segue trabalhando.</p>
+              <ul><li>Status do serviço na hora</li><li>Aviso de carro pronto</li><li>Lembrete de revisão</li><li>Orçamento aprovado pela equipe</li></ul>
+              <a class="nch-cta" href="https://wa.me/5511994617479?text=Ol%C3%A1%21%20Quero%20o%20agente%20de%20IA%20para%20a%20minha%20oficina." target="_blank" rel="noopener noreferrer">Quero este agente</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="nch-note">Conversas dos vídeos simuladas, com dados fictícios. Todos os agentes usam a API oficial do WhatsApp, pedem consentimento e excluem dados a pedido, conforme a LGPD.</p>
+    </div>
+    <script>
+      (function () {
+        var sec = document.getElementById('segmentos');
+        if (!sec) return;
+        var chips = sec.querySelectorAll('.nch-chip');
+        var groups = sec.querySelectorAll('.nch-group');
+        sec.querySelector('.nch-chips').addEventListener('click', function (ev) {
+          var b = ev.target.closest('.nch-chip');
+          if (!b) return;
+          var cat = b.getAttribute('data-cat');
+          chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+          groups.forEach(function (g) { g.hidden = cat !== 'todos' && g.getAttribute('data-cat') !== cat; });
+        });
+        sec.addEventListener('play', function (ev) {
+          sec.querySelectorAll('video').forEach(function (v) { if (v !== ev.target) v.pause(); });
+        }, true);
+      })();
+    </script>
+  </section>
+
 
   <!-- SOLUÇÕES SECTION -->
   <section id="solucoes" class="relative z-10 py-20 sm:py-28">
