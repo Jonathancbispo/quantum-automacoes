@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quantum Automação — Automação Inteligente & Soluções com IA</title>
-  <meta name="description" content="Tecnologia. Precisão. Performance. O Futuro é Automatizado. Agentes de IA personalizados, automação de processos e sistemas inteligentes sob medida." />
+  <title>Quantum Automação | Agentes de IA e sistemas sob medida</title>
+  <meta name="description" content="Agentes de IA que atendem, vendem e conferem documentos 24h por dia, no WhatsApp e nos sistemas que você já usa. Diagnóstico gratuito." />
   <link rel="icon" href="./favicon.svg" />
 
   <!-- Prévia do link no WhatsApp, Instagram, LinkedIn, Facebook e X -->
@@ -57,7 +57,20 @@
       background-color: #0A0A0A;
       color: #F2F2F2;
       font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+    html { overflow-x: clip; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid #FFD700;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
     .neon-border {
       box-shadow: 0 0 5px rgba(107, 47, 190, 0.5), 0 0 20px rgba(107, 47, 190, 0.2), inset 0 0 5px rgba(107, 47, 190, 0.1);
@@ -91,7 +104,7 @@
   <canvas id="particles-canvas" class="fixed inset-0 z-[2] pointer-events-none"></canvas>
 
   <!-- NAVBAR -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#080510]/90 backdrop-blur-xl border-b border-[#6B2FBE]/25">
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition duration-300 bg-[#080510]/90 backdrop-blur-xl border-b border-[#6B2FBE]/25">
     <div class="max-w-[1280px] mx-auto px-4 sm:px-8 flex items-center justify-between h-20">
       <a href="#inicio" class="flex items-center gap-3 group">
         <img src="./logo-shield.png" alt="Escudo Quantum Automação" class="h-12 sm:h-14 w-auto drop-shadow-[0_0_12px_rgba(139,92,246,0.55)] group-hover:scale-105 transition-transform duration-300" />
@@ -99,18 +112,15 @@
       </a>
 
       <div class="hidden md:flex items-center gap-8">
-        <a href="#portfolio" class="text-sm font-bold text-[#FFD700] flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-[#FFD700] animate-ping"></span>
-          Portfólio em Ação
-        </a>
+        <a href="#portfolio" class="text-sm font-bold text-[#FFD700]">Portfólio em ação</a>
         <a href="#agentes" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">Agentes de IA</a>
-        <a href="#segmentos" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">Por Segmento</a>
+        <a href="#segmentos" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">Por segmento</a>
         <a href="#solucoes" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">Soluções</a>
-        <a href="#como-funciona" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">Como Funciona</a>
+        <a href="#como-funciona" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">Como funciona</a>
         <a href="#faq" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">FAQ</a>
         <a href="#contato" class="text-sm font-medium text-gray-300 hover:text-[#FFD700] transition-colors">Contato</a>
-        <button type="button" onclick="openMaxChat()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] border border-[#a78bfa]/35 text-white text-sm font-semibold shadow-[0_0_24px_rgba(139,92,246,0.4)] hover:shadow-[0_0_32px_rgba(139,92,246,0.7)] transition-all cursor-pointer">
-          Solicitar Orçamento →
+        <button type="button" onclick="openMaxChat()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] border border-[#a78bfa]/35 text-white text-sm font-semibold shadow-[0_0_24px_rgba(139,92,246,0.4)] hover:shadow-[0_0_32px_rgba(139,92,246,0.7)] transition cursor-pointer">
+          Diagnóstico gratuito
         </button>
       </div>
     </div>
@@ -127,10 +137,6 @@
         <img src="./logo-shield.png" alt="Emblema Quantum Automação" class="h-24 sm:h-[100px] w-auto drop-shadow-[0_0_16px_rgba(139,92,246,0.65)]" />
       </div>
 
-      <!-- Subtitle Tagline -->
-      <div class="text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-[#a78bfa] mb-3">
-        TECNOLOGIA • PRECISÃO • PERFORMANCE
-      </div>
 
       <!-- Main Executive Headline -->
       <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] max-w-4xl mb-4 text-white">
@@ -142,61 +148,58 @@
       </h1>
 
       <!-- Description & Typewriter -->
-      <p class="text-base sm:text-lg text-slate-300 max-w-2xl mb-3 leading-relaxed">
-        Elimine tarefas manuais repetitivas, integre toda a sua operação e escale suas vendas e atendimento 24/7 com <strong class="text-white">Agentes de IA e Sistemas Sob Medida</strong>.
-      </p>
-
-      <p class="text-sm sm:text-base text-[#c4b5fd] font-mono mb-8 min-h-[1.5em]">
-        <span id="typewriter-text"></span><span class="inline-block w-[2px] h-[1em] bg-[#FFD700] ml-1 animate-pulse"></span>
+      <p class="text-base sm:text-lg text-slate-300 max-w-2xl mb-8 leading-relaxed">
+        No WhatsApp, no site e nos sistemas que você já usa.
       </p>
 
       <!-- Action Buttons -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-        <button type="button" onclick="openMaxChat()" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#5b21b6] border border-[#a78bfa]/40 text-white font-bold text-base shadow-[0_0_32px_rgba(139,92,246,0.45)] hover:shadow-[0_0_45px_rgba(139,92,246,0.75)] transition-all duration-300 hover:scale-105 cursor-pointer">
+        <button type="button" onclick="openMaxChat()" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#5b21b6] border border-[#a78bfa]/40 text-white font-bold text-base shadow-[0_0_32px_rgba(139,92,246,0.45)] hover:shadow-[0_0_45px_rgba(139,92,246,0.75)] transition duration-300 hover:scale-105 cursor-pointer">
           <span>Solicitar Diagnóstico Gratuito</span>
           <i data-lucide="arrow-right" class="w-5 h-5"></i>
         </button>
-        <a href="#portfolio" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/40 text-slate-100 font-semibold text-base hover:bg-[#8b5cf6]/20 hover:border-[#FFD700]/60 transition-all duration-300">
-          <span>🎬 Explorar Sistemas no Portfólio</span>
+        <a href="#portfolio" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/40 text-slate-100 font-semibold text-base hover:bg-[#8b5cf6]/20 hover:border-[#FFD700]/60 transition duration-300">
+          <i data-lucide="play-circle" class="w-5 h-5"></i>
+          <span>Ver projetos funcionando</span>
         </a>
       </div>
 
       <!-- 4 Glassmorphism Pillar Cards -->
       <div id="diferenciais" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 w-full text-left">
-        <div class="relative overflow-hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-b from-[#160e2a]/85 to-[#0b0716]/95 border border-[#8b5cf6]/25 shadow-[0_16px_36px_rgba(0,0,0,0.45)] hover:border-[#8b5cf6]/60 transition-all group">
+        <div class="relative overflow-hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-b from-[#160e2a]/85 to-[#0b0716]/95 border border-[#8b5cf6]/25 shadow-[0_16px_36px_rgba(0,0,0,0.45)] hover:border-[#8b5cf6]/60 transition group">
           <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#8b5cf6] to-[#f59e0b]"></div>
-          <div class="w-11 h-11 rounded-xl bg-[#8b5cf6]/15 border border-[#a78bfa]/30 flex items-center justify-center mb-3.5 text-xl">
-            ⚙️
+          <div class="w-11 h-11 rounded-xl bg-[#8b5cf6]/15 border border-[#a78bfa]/30 flex items-center justify-center mb-3.5 text-[#c4b5fd]">
+            <i data-lucide="workflow" class="w-5 h-5"></i>
           </div>
-          <h3 class="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#FFD700] transition-colors">Automação Inteligente</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Robôs e fluxos autônomos que executam processos financeiros, comerciais e operacionais 24h.</p>
+          <h3 class="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#FFD700] transition-colors">Processos no automático</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Fluxos que executam tarefas financeiras, comerciais e operacionais sem ninguém apertar botão.</p>
         </div>
 
-        <div class="relative overflow-hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-b from-[#160e2a]/85 to-[#0b0716]/95 border border-[#8b5cf6]/25 shadow-[0_16px_36px_rgba(0,0,0,0.45)] hover:border-[#8b5cf6]/60 transition-all group">
+        <div class="relative overflow-hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-b from-[#160e2a]/85 to-[#0b0716]/95 border border-[#8b5cf6]/25 shadow-[0_16px_36px_rgba(0,0,0,0.45)] hover:border-[#8b5cf6]/60 transition group">
           <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#8b5cf6] to-[#f59e0b]"></div>
-          <div class="w-11 h-11 rounded-xl bg-[#8b5cf6]/15 border border-[#a78bfa]/30 flex items-center justify-center mb-3.5 text-xl">
-            📈
+          <div class="w-11 h-11 rounded-xl bg-[#8b5cf6]/15 border border-[#a78bfa]/30 flex items-center justify-center mb-3.5 text-[#c4b5fd]">
+            <i data-lucide="clock" class="w-5 h-5"></i>
           </div>
-          <h3 class="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#FFD700] transition-colors">Eficiência & Produtividade</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Elimine retrabalho manual e multiplique a capacidade de entrega da sua equipe em até 3x.</p>
+          <h3 class="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#FFD700] transition-colors">Equipe livre do repetitivo</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Respostas, conferências e cobranças de rotina saem da mesa da sua equipe.</p>
         </div>
 
-        <div class="relative overflow-hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-b from-[#160e2a]/85 to-[#0b0716]/95 border border-[#8b5cf6]/25 shadow-[0_16px_36px_rgba(0,0,0,0.45)] hover:border-[#8b5cf6]/60 transition-all group">
+        <div class="relative overflow-hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-b from-[#160e2a]/85 to-[#0b0716]/95 border border-[#8b5cf6]/25 shadow-[0_16px_36px_rgba(0,0,0,0.45)] hover:border-[#8b5cf6]/60 transition group">
           <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#8b5cf6] to-[#f59e0b]"></div>
-          <div class="w-11 h-11 rounded-xl bg-[#8b5cf6]/15 border border-[#a78bfa]/30 flex items-center justify-center mb-3.5 text-xl">
-            🛡️
+          <div class="w-11 h-11 rounded-xl bg-[#8b5cf6]/15 border border-[#a78bfa]/30 flex items-center justify-center mb-3.5 text-[#c4b5fd]">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
           </div>
-          <h3 class="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#FFD700] transition-colors">Confiabilidade & Segurança</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Sistemas blindados com conformidade LGPD, rastreabilidade completa e alta disponibilidade.</p>
+          <h3 class="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#FFD700] transition-colors">Dados protegidos</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Projetos dentro da LGPD, com acesso controlado e registro de cada ação.</p>
         </div>
 
-        <div class="relative overflow-hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-b from-[#160e2a]/85 to-[#0b0716]/95 border border-[#8b5cf6]/25 shadow-[0_16px_36px_rgba(0,0,0,0.45)] hover:border-[#8b5cf6]/60 transition-all group">
+        <div class="relative overflow-hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-b from-[#160e2a]/85 to-[#0b0716]/95 border border-[#8b5cf6]/25 shadow-[0_16px_36px_rgba(0,0,0,0.45)] hover:border-[#8b5cf6]/60 transition group">
           <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#8b5cf6] to-[#f59e0b]"></div>
-          <div class="w-11 h-11 rounded-xl bg-[#8b5cf6]/15 border border-[#a78bfa]/30 flex items-center justify-center mb-3.5 text-xl">
-            💡
+          <div class="w-11 h-11 rounded-xl bg-[#8b5cf6]/15 border border-[#a78bfa]/30 flex items-center justify-center mb-3.5 text-[#c4b5fd]">
+            <i data-lucide="plug" class="w-5 h-5"></i>
           </div>
-          <h3 class="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#FFD700] transition-colors">Inovação Contínua</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Agentes de Inteligência Artificial personalizados integrados ao seu WhatsApp, ERP e CRM.</p>
+          <h3 class="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#FFD700] transition-colors">Conecta ao que você já usa</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">WhatsApp, planilhas, ERP e CRM, sem trocar de sistema.</p>
         </div>
       </div>
     </div>
@@ -222,17 +225,11 @@
     <div class="absolute inset-0 -z-10 pointer-events-none bg-gradient-to-b from-transparent via-[#160834]/40 to-transparent"></div>
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6">
       <div class="text-center mb-14 sm:mb-20">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6B2FBE]/15 border border-[#6B2FBE]/40 mb-4">
-          <i data-lucide="sparkles" class="w-4 h-4 text-[#FFD700]"></i>
-          <span class="text-xs sm:text-sm text-[#FFD700] font-semibold tracking-wide uppercase">
-            Soluções Reais em Funcionamento • Apresentação Narrada
-          </span>
-        </div>
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white mb-4">
-          Veja o Que Podemos Criar Para o <span class="text-[#FFD700]">Seu Negócio</span>
+          Veja o que podemos criar para o <span class="text-[#FFD700]">seu negócio</span>
         </h2>
         <p class="text-base sm:text-lg text-gray-400 max-w-3xl mx-auto">
-          Clique em <strong class="text-[#FFD700]">🔊 Ouvir Apresentação</strong> em cada vídeo para escutar a locução comercial com trilha sonora ou navegue pelas telas internas.
+          Em cada vídeo, clique em <strong class="text-[#FFD700]">🔊 Ouvir Apresentação</strong> para escutar a explicação narrada, ou navegue pelas telas do sistema.
         </p>
       </div>
 
@@ -250,38 +247,34 @@
     <div class="absolute inset-0 -z-10 pointer-events-none bg-gradient-to-b from-transparent via-[#180938]/40 to-transparent"></div>
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6">
       <div class="text-center mb-12 sm:mb-16">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFD700]/10 border border-[#FFD700]/30 mb-4">
-          <i data-lucide="sparkles" class="w-4 h-4 text-[#FFD700]"></i>
-          <span class="text-xs sm:text-sm text-[#FFD700] font-medium">Destaque</span>
-        </div>
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white mb-4">
-          Agentes de IA <span class="bg-gradient-to-r from-[#6B2FBE] to-[#FFD700] bg-clip-text text-transparent">Personalizados</span>
+          Agentes de IA <span class="bg-gradient-to-r from-[#6B2FBE] to-[#FFD700] bg-clip-text text-transparent">personalizados</span>
         </h2>
         <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">
-          Automatize processos com agentes inteligentes treinados especificamente para a operação da sua empresa
+          Treinados com as regras e o jeito de atender da sua empresa.
         </p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition-all neon-border">
+        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition neon-border">
           <span class="absolute top-4 right-4 text-xs font-bold px-2.5 py-1 rounded-full bg-green-500/20 text-green-400 border border-green-500/30">ATIVO</span>
           <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#6B2FBE]/30 to-[#6B2FBE]/10 flex items-center justify-center mb-4">
             <i data-lucide="bot" class="w-7 h-7 text-[#9B6FE0] group-hover:text-[#FFD700] transition-colors"></i>
           </div>
           <h3 class="font-display font-bold text-lg text-white mb-2">Agente de Atendimento</h3>
-          <p class="text-sm text-gray-400 leading-relaxed">Responde clientes 24/7 via WhatsApp e chat com inteligência artificial avançada e triagem automática.</p>
+          <p class="text-sm text-gray-400 leading-relaxed">Responde clientes a qualquer hora no WhatsApp e no chat, faz a triagem e chama a equipe quando precisa.</p>
         </div>
 
-        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition-all neon-border">
+        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition neon-border">
           <span class="absolute top-4 right-4 text-xs font-bold px-2.5 py-1 rounded-full bg-green-500/20 text-green-400 border border-green-500/30">ATIVO</span>
           <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#6B2FBE]/30 to-[#6B2FBE]/10 flex items-center justify-center mb-4">
             <i data-lucide="bar-chart-3" class="w-7 h-7 text-[#9B6FE0] group-hover:text-[#FFD700] transition-colors"></i>
           </div>
           <h3 class="font-display font-bold text-lg text-white mb-2">Agente de Auditoria & Dados</h3>
-          <p class="text-sm text-gray-400 leading-relaxed">Cruza notas fiscais, pedidos de compra, reembolsos e relatórios em segundos com precisão absoluta.</p>
+          <p class="text-sm text-gray-400 leading-relaxed">Cruza notas fiscais, pedidos de compra, reembolsos e relatórios em segundos e aponta o que não bate.</p>
         </div>
 
-        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition-all neon-border">
+        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition neon-border">
           <span class="absolute top-4 right-4 text-xs font-bold px-2.5 py-1 rounded-full bg-[#FFD700]/10 text-[#FFD700] border border-[#FFD700]/30">DISPONÍVEL</span>
           <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#6B2FBE]/30 to-[#6B2FBE]/10 flex items-center justify-center mb-4">
             <i data-lucide="shopping-cart" class="w-7 h-7 text-[#9B6FE0] group-hover:text-[#FFD700] transition-colors"></i>
@@ -290,7 +283,7 @@
           <p class="text-sm text-gray-400 leading-relaxed">Qualifica leads, agenda reuniões e converte oportunidades automaticamente todos os dias.</p>
         </div>
 
-        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition-all neon-border">
+        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition neon-border">
           <span class="absolute top-4 right-4 text-xs font-bold px-2.5 py-1 rounded-full bg-[#FFD700]/10 text-[#FFD700] border border-[#FFD700]/30">DISPONÍVEL</span>
           <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#6B2FBE]/30 to-[#6B2FBE]/10 flex items-center justify-center mb-4">
             <i data-lucide="smartphone" class="w-7 h-7 text-[#9B6FE0] group-hover:text-[#FFD700] transition-colors"></i>
@@ -299,7 +292,7 @@
           <p class="text-sm text-gray-400 leading-relaxed">Cria roteiros, conteúdos e agenda publicações automaticamente para todas as plataformas.</p>
         </div>
 
-        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition-all neon-border">
+        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition neon-border">
           <span class="absolute top-4 right-4 text-xs font-bold px-2.5 py-1 rounded-full bg-green-500/20 text-green-400 border border-green-500/30">ATIVO</span>
           <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#6B2FBE]/30 to-[#6B2FBE]/10 flex items-center justify-center mb-4">
             <i data-lucide="wrench" class="w-7 h-7 text-[#9B6FE0] group-hover:text-[#FFD700] transition-colors"></i>
@@ -308,7 +301,7 @@
           <p class="text-sm text-gray-400 leading-relaxed">Resolve chamados, tira dúvidas recorrentes e acompanha tickets sem intervenção humana, 24h por dia.</p>
         </div>
 
-        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition-all neon-border">
+        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition neon-border">
           <span class="absolute top-4 right-4 text-xs font-bold px-2.5 py-1 rounded-full bg-[#FFD700]/10 text-[#FFD700] border border-[#FFD700]/30">DISPONÍVEL</span>
           <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#6B2FBE]/30 to-[#6B2FBE]/10 flex items-center justify-center mb-4">
             <i data-lucide="clipboard-list" class="w-7 h-7 text-[#9B6FE0] group-hover:text-[#FFD700] transition-colors"></i>
@@ -321,7 +314,7 @@
       <div class="text-center mt-12">
         <a href="https://wa.me/5511994617479?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20Agentes%20Personalizados%20da%20Quantum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-9 py-4 rounded-full bg-gradient-to-r from-[#FFD700] to-[#FFC200] text-[#0A0A0A] font-bold text-sm sm:text-base pulse-gold hover:scale-105 transition-transform duration-300">
           <i data-lucide="sparkles" class="w-5 h-5"></i>
-          <span>QUERO MEU AGENTE PERSONALIZADO</span>
+          <span>Quero meu agente personalizado</span>
         </a>
       </div>
     </div>
@@ -523,7 +516,7 @@
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6">
       <div class="text-center mb-12 sm:mb-16">
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white mb-4">
-          Soluções por <span class="text-[#FFD700]">Área</span>
+          Soluções por <span class="text-[#FFD700]">área</span>
         </h2>
         <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">
           Escolha onde dói mais na sua empresa e veja como a automação resolve
@@ -531,7 +524,7 @@
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 sm:p-7 hover:border-[#6B2FBE]/60 transition-all overflow-hidden flex flex-col">
+        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 sm:p-7 hover:border-[#6B2FBE]/60 transition overflow-hidden flex flex-col">
           <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#6B2FBE] to-[#9B6FE0]"></div>
           <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#6B2FBE] to-[#9B6FE0] flex items-center justify-center mb-5">
             <i data-lucide="headset" class="w-7 h-7 text-white"></i>
@@ -546,7 +539,7 @@
           </a>
         </div>
 
-        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 sm:p-7 hover:border-[#6B2FBE]/60 transition-all overflow-hidden flex flex-col">
+        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 sm:p-7 hover:border-[#6B2FBE]/60 transition overflow-hidden flex flex-col">
           <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#7B3FDE] to-[#FFD700]"></div>
           <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#7B3FDE] to-[#FFD700] flex items-center justify-center mb-5">
             <i data-lucide="trending-up" class="w-7 h-7 text-white"></i>
@@ -561,7 +554,7 @@
           </a>
         </div>
 
-        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 sm:p-7 hover:border-[#6B2FBE]/60 transition-all overflow-hidden flex flex-col">
+        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 sm:p-7 hover:border-[#6B2FBE]/60 transition overflow-hidden flex flex-col">
           <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FFD700] to-[#FFC200]"></div>
           <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FFD700] to-[#FFC200] flex items-center justify-center mb-5">
             <i data-lucide="receipt" class="w-7 h-7 text-[#0A0A0A]"></i>
@@ -576,7 +569,7 @@
           </a>
         </div>
 
-        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 sm:p-7 hover:border-[#6B2FBE]/60 transition-all overflow-hidden flex flex-col">
+        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 sm:p-7 hover:border-[#6B2FBE]/60 transition overflow-hidden flex flex-col">
           <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#9B6FE0] to-[#6B2FBE]"></div>
           <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#9B6FE0] to-[#6B2FBE] flex items-center justify-center mb-5">
             <i data-lucide="layout-dashboard" class="w-7 h-7 text-white"></i>
@@ -600,15 +593,15 @@
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6">
       <div class="text-center mb-12 sm:mb-16">
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white mb-4">
-          Como <span class="text-[#FFD700]">Funciona</span>
+          Como <span class="text-[#FFD700]">funciona</span>
         </h2>
         <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">
-          Do primeiro contato ao sistema funcionando, em quatro passos simples
+          Do primeiro contato ao sistema funcionando, em quatro passos
         </p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-        <div class="relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition-all">
+        <div class="relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition">
           <div class="flex items-center justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-[#6B2FBE]/20 border border-[#a78bfa]/30 flex items-center justify-center">
               <i data-lucide="search" class="w-6 h-6 text-[#FFD700]"></i>
@@ -619,7 +612,7 @@
           <p class="text-sm text-gray-400 leading-relaxed mb-4">Uma conversa online de cerca de 30 minutos para entender seu processo e onde a automação traz mais retorno.</p>
           <span class="inline-flex px-2.5 py-1 rounded-full bg-[#FFD700]/10 border border-[#FFD700]/30 text-[#FFD700] text-xs font-semibold">Sem custo</span>
         </div>
-        <div class="relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition-all">
+        <div class="relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition">
           <div class="flex items-center justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-[#6B2FBE]/20 border border-[#a78bfa]/30 flex items-center justify-center">
               <i data-lucide="file-text" class="w-6 h-6 text-[#FFD700]"></i>
@@ -630,7 +623,7 @@
           <p class="text-sm text-gray-400 leading-relaxed mb-4">Você recebe o escopo, o prazo e o valor fechado, sem letras miúdas.</p>
           <span class="inline-flex px-2.5 py-1 rounded-full bg-[#FFD700]/10 border border-[#FFD700]/30 text-[#FFD700] text-xs font-semibold">Até 48h</span>
         </div>
-        <div class="relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition-all">
+        <div class="relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition">
           <div class="flex items-center justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-[#6B2FBE]/20 border border-[#a78bfa]/30 flex items-center justify-center">
               <i data-lucide="rocket" class="w-6 h-6 text-[#FFD700]"></i>
@@ -641,7 +634,7 @@
           <p class="text-sm text-gray-400 leading-relaxed mb-4">Construímos, integramos aos seus sistemas e testamos com você antes de colocar no ar.</p>
           <span class="inline-flex px-2.5 py-1 rounded-full bg-[#FFD700]/10 border border-[#FFD700]/30 text-[#FFD700] text-xs font-semibold">2 a 6 semanas</span>
         </div>
-        <div class="relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition-all">
+        <div class="relative bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl p-6 hover:border-[#6B2FBE]/60 transition">
           <div class="flex items-center justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-[#6B2FBE]/20 border border-[#a78bfa]/30 flex items-center justify-center">
               <i data-lucide="life-buoy" class="w-6 h-6 text-[#FFD700]"></i>
@@ -655,7 +648,7 @@
       </div>
 
       <div class="text-center mt-12">
-        <button type="button" onclick="openMaxChat()" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#5b21b6] border border-[#a78bfa]/40 text-white font-bold text-base shadow-[0_0_32px_rgba(139,92,246,0.45)] hover:shadow-[0_0_45px_rgba(139,92,246,0.75)] transition-all duration-300 hover:scale-105 cursor-pointer">
+        <button type="button" onclick="openMaxChat()" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#5b21b6] border border-[#a78bfa]/40 text-white font-bold text-base shadow-[0_0_32px_rgba(139,92,246,0.45)] hover:shadow-[0_0_45px_rgba(139,92,246,0.75)] transition duration-300 hover:scale-105 cursor-pointer">
           <span>Começar pelo Diagnóstico Gratuito</span>
           <i data-lucide="arrow-right" class="w-5 h-5"></i>
         </button>
@@ -669,7 +662,7 @@
     <div class="max-w-[900px] mx-auto px-4 sm:px-6">
       <div class="text-center mb-12 sm:mb-16">
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white mb-4">
-          Perguntas <span class="text-[#FFD700]">Frequentes</span>
+          Perguntas <span class="text-[#FFD700]">frequentes</span>
         </h2>
         <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">
           O que as empresas mais perguntam antes de automatizar
@@ -677,49 +670,49 @@
       </div>
 
       <div class="space-y-4">
-        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition-all">
+        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-base sm:text-lg [&::-webkit-details-marker]:hidden">
             <span>Quanto custa uma automação ou um agente de IA?</span>
             <span class="shrink-0 w-7 h-7 rounded-full bg-[#6B2FBE]/25 text-[#FFD700] flex items-center justify-center text-lg leading-none group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="mt-3 text-sm sm:text-base text-gray-400 leading-relaxed">Cada projeto é feito sob medida, então o valor depende do tamanho do processo e das integrações. Depois do diagnóstico gratuito você recebe uma proposta com valor fechado, antes de qualquer compromisso.</p>
         </details>
-        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition-all">
+        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-base sm:text-lg [&::-webkit-details-marker]:hidden">
             <span>Em quanto tempo fica pronto?</span>
             <span class="shrink-0 w-7 h-7 rounded-full bg-[#6B2FBE]/25 text-[#FFD700] flex items-center justify-center text-lg leading-none group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="mt-3 text-sm sm:text-base text-gray-400 leading-relaxed">A maioria dos projetos fica pronta entre 2 e 6 semanas. Automações mais simples, como um agente de atendimento no WhatsApp, podem ficar prontas antes disso.</p>
         </details>
-        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition-all">
+        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-base sm:text-lg [&::-webkit-details-marker]:hidden">
             <span>Funciona com os sistemas que eu já uso?</span>
             <span class="shrink-0 w-7 h-7 rounded-full bg-[#6B2FBE]/25 text-[#FFD700] flex items-center justify-center text-lg leading-none group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="mt-3 text-sm sm:text-base text-gray-400 leading-relaxed">Na maioria dos casos, sim. Integramos com WhatsApp, e-mail, planilhas, ERPs, CRMs e outros sistemas. No diagnóstico verificamos o que você usa hoje e como conectar.</p>
         </details>
-        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition-all">
+        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-base sm:text-lg [&::-webkit-details-marker]:hidden">
             <span>A IA vai substituir a minha equipe?</span>
             <span class="shrink-0 w-7 h-7 rounded-full bg-[#6B2FBE]/25 text-[#FFD700] flex items-center justify-center text-lg leading-none group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="mt-3 text-sm sm:text-base text-gray-400 leading-relaxed">A ideia é tirar da sua equipe as tarefas repetitivas, como responder perguntas comuns e conferir documentos, para que ela tenha tempo para o que gera resultado: vender, atender bem e decidir.</p>
         </details>
-        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition-all">
+        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-base sm:text-lg [&::-webkit-details-marker]:hidden">
             <span>E se der algum erro depois que estiver funcionando?</span>
             <span class="shrink-0 w-7 h-7 rounded-full bg-[#6B2FBE]/25 text-[#FFD700] flex items-center justify-center text-lg leading-none group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="mt-3 text-sm sm:text-base text-gray-400 leading-relaxed">Acompanhamos o sistema depois da entrega, corrigimos o que for preciso e fazemos ajustes conforme a sua operação muda. Você não fica sozinho.</p>
         </details>
-        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition-all">
+        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-base sm:text-lg [&::-webkit-details-marker]:hidden">
             <span>Meus dados e os dos meus clientes ficam seguros?</span>
             <span class="shrink-0 w-7 h-7 rounded-full bg-[#6B2FBE]/25 text-[#FFD700] flex items-center justify-center text-lg leading-none group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="mt-3 text-sm sm:text-base text-gray-400 leading-relaxed">Sim. Os projetos seguem a LGPD, com acesso controlado e cuidado com dados sensíveis. Nos exemplos do portfólio, todos os dados reais foram protegidos.</p>
         </details>
-        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition-all">
+        <details class="group bg-[#0f0a1a] border border-[#6B2FBE]/20 rounded-2xl px-6 py-5 open:border-[#6B2FBE]/60 transition">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-base sm:text-lg [&::-webkit-details-marker]:hidden">
             <span>Preciso entender de tecnologia para usar?</span>
             <span class="shrink-0 w-7 h-7 rounded-full bg-[#6B2FBE]/25 text-[#FFD700] flex items-center justify-center text-lg leading-none group-open:rotate-45 transition-transform">+</span>
@@ -736,10 +729,10 @@
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6">
       <div class="text-center mb-12 sm:mb-16">
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white mb-4">
-          Fale <span class="text-[#FFD700]">Conosco</span>
+          Fale <span class="text-[#FFD700]">conosco</span>
         </h2>
         <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">
-          Vamos automatizar e escalar os resultados do seu negócio juntos
+          Conte o que mais toma tempo na sua empresa. A resposta vem pelo WhatsApp.
         </p>
       </div>
 
@@ -761,9 +754,9 @@
             <label class="text-sm text-gray-400 mb-1 block">Como podemos ajudar?</label>
             <textarea id="c-msg" rows="4" placeholder="Conte-nos o que você gostaria de automatizar ou criar..." class="w-full px-4 py-3 rounded-xl bg-[#1a1028] border border-[#6B2FBE]/25 text-white placeholder-gray-500 focus:border-[#FFD700] focus:outline-none resize-none"></textarea>
           </div>
-          <button type="submit" class="w-full flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-[#6B2FBE] to-[#7B3FDE] text-white font-bold hover:shadow-[0_0_30px_rgba(107,47,190,0.5)] transition-all cursor-pointer">
+          <button type="submit" class="w-full flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-[#6B2FBE] to-[#7B3FDE] text-white font-bold hover:shadow-[0_0_30px_rgba(107,47,190,0.5)] transition cursor-pointer">
             <i data-lucide="send" class="w-5 h-5"></i>
-            <span>ENVIAR E CHAMAR NO WHATSAPP</span>
+            <span>Enviar e abrir o WhatsApp</span>
           </button>
           <p class="text-xs text-gray-500 text-center">🔒 Seus dados estão protegidos em conformidade com a LGPD.</p>
         </form>
@@ -774,19 +767,19 @@
             <p class="text-gray-400">Inicie seu atendimento agora mesmo com o <strong class="text-[#FFD700]">Max (nosso Especialista em IA)</strong> aqui no site ou fale no WhatsApp.</p>
           </div>
 
-          <button type="button" onclick="openMaxChat()" class="w-full text-left flex items-center gap-4 bg-gradient-to-r from-[#1a0f36] to-[#120a26] border border-[#a78bfa]/45 rounded-2xl p-6 hover:border-[#FFD700]/70 hover:shadow-[0_0_30px_rgba(139,92,246,0.35)] transition-all group cursor-pointer">
+          <button type="button" onclick="openMaxChat()" class="w-full text-left flex items-center gap-4 bg-gradient-to-r from-[#1a0f36] to-[#120a26] border border-[#a78bfa]/45 rounded-2xl p-6 hover:border-[#FFD700]/70 hover:shadow-[0_0_30px_rgba(139,92,246,0.35)] transition group cursor-pointer">
             <div class="relative w-14 h-14 rounded-2xl bg-[#6B2FBE]/30 border border-[#a78bfa]/40 flex items-center justify-center shrink-0">
               <img src="./logo-shield.png" alt="Max IA" class="w-10 h-10 object-contain" />
               <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#0f0a1a] animate-pulse"></span>
             </div>
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-[#FFD700]">Primeiro Atendimento Inteligente • 24h</p>
+              <p class="text-sm font-semibold text-[#FFD700]">Responde 24h, aqui no site</p>
               <p class="font-display font-bold text-xl text-white group-hover:text-[#FFD700] transition-colors">Falar com o Max (Especialista em IA) →</p>
               <p class="text-xs text-slate-300 mt-0.5">Tire dúvidas e faça seu Diagnóstico Gratuito aqui no site</p>
             </div>
           </button>
 
-          <a href="https://wa.me/5511994617479?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20da%20Quantum%20Automa%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-[#0f0a1a] border border-green-500/30 rounded-2xl p-6 hover:border-green-500/60 hover:bg-green-500/5 transition-all group">
+          <a href="https://wa.me/5511994617479?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20da%20Quantum%20Automa%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-[#0f0a1a] border border-green-500/30 rounded-2xl p-6 hover:border-green-500/60 hover:bg-green-500/5 transition group">
             <div class="w-14 h-14 rounded-full bg-green-500/20 flex items-center justify-center shrink-0">
               <i data-lucide="phone" class="w-7 h-7 text-green-400"></i>
             </div>
@@ -824,7 +817,7 @@
   <!-- FLOATING MAX AI AGENT LAUNCHER & CHAT WIDGET -->
   <div id="max-launcher-wrap" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-2.5">
     <!-- Welcome Callout Bubble -->
-    <div id="max-welcome-bubble" onclick="openMaxChat()" class="max-sm:hidden cursor-pointer bg-[#140b29]/95 backdrop-blur-xl border border-[#a78bfa]/50 rounded-2xl px-4 py-3 shadow-[0_12px_35px_rgba(0,0,0,0.7),0_0_25px_rgba(139,92,246,0.3)] max-w-[270px] transition-all hover:border-[#FFD700]">
+    <div id="max-welcome-bubble" onclick="openMaxChat()" class="max-sm:hidden cursor-pointer bg-[#140b29]/95 backdrop-blur-xl border border-[#a78bfa]/50 rounded-2xl px-4 py-3 shadow-[0_12px_35px_rgba(0,0,0,0.7),0_0_25px_rgba(139,92,246,0.3)] max-w-[270px] transition hover:border-[#FFD700]">
       <div class="flex items-center justify-between gap-2 mb-1">
         <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#FFD700] uppercase tracking-wider">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
@@ -832,11 +825,11 @@
         </span>
         <button type="button" onclick="event.stopPropagation(); document.getElementById('max-welcome-bubble').classList.add('hidden');" class="text-xs text-gray-400 hover:text-white">✕</button>
       </div>
-      <p class="text-xs text-slate-200 leading-snug">Olá! 👋 Quer automatizar sua empresa? Clique aqui para seu <strong class="text-white">Diagnóstico Gratuito</strong>!</p>
+      <p class="text-xs text-slate-200 leading-snug">Quer automatizar sua empresa? Clique e faça seu <strong class="text-white">Diagnóstico Gratuito</strong> comigo.</p>
     </div>
 
     <!-- Floating Trigger Button -->
-    <button type="button" onclick="toggleMaxChat()" id="max-fab-btn" aria-label="Falar com o Max (IA)" class="group relative flex items-center gap-3 p-1.5 sm:pl-3 sm:pr-5 sm:py-2.5 rounded-full bg-gradient-to-r from-[#6B2FBE] via-[#7c3aed] to-[#5b21b6] border-2 border-[#FFD700]/70 text-white shadow-[0_0_30px_rgba(139,92,246,0.65)] hover:scale-105 transition-all cursor-pointer">
+    <button type="button" onclick="toggleMaxChat()" id="max-fab-btn" aria-label="Falar com o Max (IA)" class="group relative flex items-center gap-3 p-1.5 sm:pl-3 sm:pr-5 sm:py-2.5 rounded-full bg-gradient-to-r from-[#6B2FBE] via-[#7c3aed] to-[#5b21b6] border-2 border-[#FFD700]/70 text-white shadow-[0_0_30px_rgba(139,92,246,0.65)] hover:scale-105 transition cursor-pointer">
       <div class="relative w-11 h-11 rounded-full bg-[#0d071b] border border-[#a78bfa]/50 flex items-center justify-center overflow-hidden">
         <img src="./logo-shield.png" alt="Max IA" class="w-8 h-8 object-contain" />
       </div>
@@ -1068,7 +1061,7 @@
       grid.innerHTML = portfolioProjects.filter(p => p.grupo === portfolioActiveCat).map((p) => {
         const waText = encodeURIComponent(`Olá! Vi a demonstração do projeto "${p.title}" no site da Quantum Automação e quero uma solução parecida para o meu negócio.`);
         return `
-        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/25 rounded-3xl overflow-hidden hover:border-[#6B2FBE]/60 transition-all duration-500 flex flex-col justify-between shadow-[0_10px_40px_rgba(0,0,0,0.6)]">
+        <div class="group relative bg-[#0f0a1a] border border-[#6B2FBE]/25 rounded-3xl overflow-hidden hover:border-[#6B2FBE]/60 transition duration-500 flex flex-col justify-between shadow-[0_10px_40px_rgba(0,0,0,0.6)]">
           <div>
             <!-- Header -->
             <div class="px-5 py-3.5 bg-[#140d24] border-b border-[#6B2FBE]/20 flex flex-wrap items-center justify-between gap-2">
@@ -1091,7 +1084,7 @@
             <div class="relative aspect-video bg-[#07050c] overflow-hidden border-b border-[#6B2FBE]/15">
               <div id="video-wrap-${p.id}" class="w-full h-full relative">
                 <video id="vid-${p.id}" src="${p.videoUrl}" poster="${p.posterUrl}" controls muted loop playsinline preload="none" class="w-full h-full object-cover"></video>
-                <button onclick="toggleAudio('${p.id}')" id="audio-btn-${p.id}" class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-lg bg-[#0A0A0A]/90 hover:bg-[#6B2FBE] text-white border border-[#FFD700]/60 transition-all cursor-pointer">
+                <button onclick="toggleAudio('${p.id}')" id="audio-btn-${p.id}" class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-lg bg-[#0A0A0A]/90 hover:bg-[#6B2FBE] text-white border border-[#FFD700]/60 transition cursor-pointer">
                   <span>🔊 Ouvir Apresentação</span>
                 </button>
               </div>
@@ -1108,7 +1101,7 @@
             <!-- 4 Screen Selector Tabs -->
             <div class="grid grid-cols-4 gap-1.5 p-2.5 bg-[#0b0714] border-b border-[#6B2FBE]/15">
               ${p.slides.map((s, idx) => `
-                <button onclick="selectSlide('${p.id}', ${idx})" class="text-left p-1.5 rounded-lg border bg-[#120b20]/60 border-[#6B2FBE]/15 text-gray-300 hover:text-white hover:border-[#FFD700]/50 transition-all cursor-pointer">
+                <button onclick="selectSlide('${p.id}', ${idx})" class="text-left p-1.5 rounded-lg border bg-[#120b20]/60 border-[#6B2FBE]/15 text-gray-300 hover:text-white hover:border-[#FFD700]/50 transition cursor-pointer">
                   <div class="text-[10px] font-mono text-[#FFD700] font-bold">0${idx + 1}</div>
                   <div class="text-[11px] font-medium truncate">${s.title}</div>
                 </button>
@@ -1150,7 +1143,7 @@
 
           <!-- Footer Actions -->
           <div class="px-5 sm:px-6 py-4 bg-[#140d24]/90 border-t border-[#6B2FBE]/20 flex items-center justify-end">
-            <button type="button" onclick="openMaxForProject('${p.title}')" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD700] to-[#FFC200] text-[#0A0A0A] font-bold text-xs sm:text-sm hover:scale-105 transition-all cursor-pointer">
+            <button type="button" onclick="openMaxForProject('${p.title}')" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD700] to-[#FFC200] text-[#0A0A0A] font-bold text-xs sm:text-sm hover:scale-105 transition cursor-pointer">
               <span>Quero no Meu Negócio →</span>
             </button>
           </div>
@@ -1196,13 +1189,13 @@
           } else {
             v.muted = true;
             btn.innerHTML = '<span>🔊 Ouvir Apresentação</span>';
-            btn.className = 'absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-lg bg-[#0A0A0A]/90 hover:bg-[#6B2FBE] text-white border border-[#FFD700]/60 transition-all cursor-pointer';
+            btn.className = 'absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-lg bg-[#0A0A0A]/90 hover:bg-[#6B2FBE] text-white border border-[#FFD700]/60 transition cursor-pointer';
           }
         } else if (v) {
           v.muted = true;
           if (btn) {
             btn.innerHTML = '<span>🔊 Ouvir Apresentação</span>';
-            btn.className = 'absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-lg bg-[#0A0A0A]/90 hover:bg-[#6B2FBE] text-white border border-[#FFD700]/60 transition-all cursor-pointer';
+            btn.className = 'absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-lg bg-[#0A0A0A]/90 hover:bg-[#6B2FBE] text-white border border-[#FFD700]/60 transition cursor-pointer';
           }
         }
       });
@@ -1372,7 +1365,7 @@
       }
       bar.classList.remove('hidden');
       bar.innerHTML = buttons.map(b => `
-        <button type="button" onclick="handleMaxQuickClick('${b.value.replace(/'/g, "\'")}')" class="text-left text-[11px] font-medium px-3 py-1.5 rounded-xl bg-[#1d103b] hover:bg-[#6B2FBE] text-[#e2e8f0] hover:text-white border border-[#8b5cf6]/35 hover:border-[#FFD700]/60 transition-all cursor-pointer">
+        <button type="button" onclick="handleMaxQuickClick('${b.value.replace(/'/g, "\'")}')" class="text-left text-[11px] font-medium px-3 py-1.5 rounded-xl bg-[#1d103b] hover:bg-[#6B2FBE] text-[#e2e8f0] hover:text-white border border-[#8b5cf6]/35 hover:border-[#FFD700]/60 transition cursor-pointer">
           ${b.label}
         </button>
       `).join('');
@@ -1421,7 +1414,7 @@
             • <strong>Empresa/Ramo:</strong> ${emp}<br/>
             • <strong>Foco:</strong> ${nec}
           </div>
-          <a href="${url}" target="_blank" rel="noopener noreferrer" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD700] to-[#FFC200] text-[#0A0A0A] font-extrabold text-xs shadow-lg hover:scale-[1.02] transition-all">
+          <a href="${url}" target="_blank" rel="noopener noreferrer" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD700] to-[#FFC200] text-[#0A0A0A] font-extrabold text-xs shadow-lg hover:scale-[1.02] transition">
             <span>🚀 Continuar com a Equipe de Engenharia no WhatsApp</span>
           </a>
         </div>
@@ -1539,15 +1532,6 @@
       window.open('https://wa.me/5511994617479?text=' + encodeURIComponent(text), '_blank');
     }
 
-    // Typewriter effect
-    const fullText = 'Tecnologia. Precisão. Performance. O Futuro é Automatizado.';
-    let tIdx = 0;
-    setInterval(() => {
-      if (tIdx <= fullText.length) {
-        document.getElementById('typewriter-text').textContent = fullText.slice(0, tIdx);
-        tIdx++;
-      }
-    }, 45);
 
     // Discreet Dynamic Neurotransmitter & Synapse Network (Exact neuro_discreto_1_topo look across entire page)
     const canvas = document.getElementById('particles-canvas');
@@ -1692,7 +1676,7 @@
         ctx.fill();
       }
 
-      requestAnimationFrame(drawNeuroNetwork);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(drawNeuroNetwork);
     }
 
     renderPortfolioCategories();
