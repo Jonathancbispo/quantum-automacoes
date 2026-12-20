@@ -132,14 +132,16 @@
     <div class="absolute inset-0 -z-10 pointer-events-none bg-gradient-to-b from-transparent via-[#14072e]/35 to-transparent"></div>
 
     <div class="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 w-full flex flex-col items-center text-center mt-4">
+      <div class="w-full grid lg:grid-cols-[minmax(0,1fr)_280px] gap-8 lg:gap-14 items-center mb-12">
+      <div class="flex flex-col items-center lg:items-start lg:text-left">
       <!-- 3D Shield Emblem Halo -->
-      <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-[30px] flex items-center justify-center mb-5 border border-[#a78bfa]/45 shadow-[0_0_45px_rgba(139,92,246,0.45),inset_0_0_20px_rgba(245,158,11,0.2)] transition-transform duration-500 hover:scale-105" style="background: radial-gradient(circle, rgba(139, 92, 246, 0.24), rgba(12, 8, 24, 0.92));">
+      <div class="lg:hidden w-28 h-28 sm:w-32 sm:h-32 rounded-[30px] flex items-center justify-center mb-5 border border-[#a78bfa]/45 shadow-[0_0_45px_rgba(139,92,246,0.45),inset_0_0_20px_rgba(245,158,11,0.2)] transition-transform duration-500 hover:scale-105" style="background: radial-gradient(circle, rgba(139, 92, 246, 0.24), rgba(12, 8, 24, 0.92));">
         <img src="./logo-shield.png" alt="Emblema Quantum Automação" class="h-24 sm:h-[100px] w-auto drop-shadow-[0_0_16px_rgba(139,92,246,0.65)]" />
       </div>
 
 
       <!-- Main Executive Headline -->
-      <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] max-w-4xl mb-4 text-white">
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] tracking-tight leading-[1.08] max-w-4xl mb-4 text-white">
         Agentes de IA que
         <span class="bg-gradient-to-r from-[#c4b5fd] via-[#8b5cf6] to-[#ec4899] bg-clip-text text-transparent">atendem, vendem</span>
         e
@@ -153,7 +155,7 @@
       </p>
 
       <!-- Action Buttons -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+      <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
         <button type="button" onclick="openMaxChat()" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#5b21b6] border border-[#a78bfa]/40 text-white font-bold text-base shadow-[0_0_32px_rgba(139,92,246,0.45)] hover:shadow-[0_0_45px_rgba(139,92,246,0.75)] transition duration-300 hover:scale-105 cursor-pointer">
           <span>Solicitar Diagnóstico Gratuito</span>
           <i data-lucide="arrow-right" class="w-5 h-5"></i>
@@ -162,6 +164,16 @@
           <i data-lucide="play-circle" class="w-5 h-5"></i>
           <span>Ver projetos funcionando</span>
         </a>
+      </div>
+      </div>
+
+      <!-- Vídeo do Quantum Cast: imagem leve primeiro, vídeo carregado depois -->
+      <figure class="hero-cast relative w-full max-w-[300px] lg:max-w-[280px] mx-auto rounded-3xl overflow-hidden border border-[#a78bfa]/40 shadow-[0_24px_60px_rgba(0,0,0,0.55),0_0_40px_rgba(139,92,246,0.3)] bg-[#0b0716]" style="aspect-ratio: 3 / 5;">
+        <video id="hero-cast" class="w-full h-full object-cover" poster="./hero-cast-poster.jpg" muted loop playsinline preload="none" aria-label="Quantum Cast: o influenciador da Quantum explica como acabar com o retrabalho de copiar dados entre planilhas"></video>
+        <button type="button" id="hero-cast-som" class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 border border-white/20 text-white text-xs font-semibold backdrop-blur-sm cursor-pointer" aria-pressed="false">
+          <i data-lucide="volume-x" class="w-4 h-4"></i><span>Ativar som</span>
+        </button>
+      </figure>
       </div>
 
       <!-- 4 Glassmorphism Pillar Cards -->
