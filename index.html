@@ -1262,6 +1262,7 @@
       howSchedule: '',
       volume: '',
       pain: '',
+      siteNow: '',
       origin: '',
       history: []
     };
@@ -1281,11 +1282,11 @@
 
     // Nichos com agenda: cada um aponta para o vídeo do agente na seção "Segmentos"
     const maxNiches = [
-      { key: 'salao', label: '💇 Salão de beleza ou estética', name: 'salão de beleza', video: '01-salao-de-beleza' },
-      { key: 'barbearia', label: '💈 Barbearia', name: 'barbearia', video: '02-barbearia' },
-      { key: 'clinica', label: '🩺 Clínica ou consultório', name: 'clínica', video: '03-clinica' },
-      { key: 'pet', label: '🐾 Pet shop', name: 'pet shop', video: '04-pet-shop' },
-      { key: 'oficina', label: '🔧 Oficina mecânica', name: 'oficina mecânica', video: '09-oficina-mecanica' },
+      { key: 'salao', label: '💇 Salão de beleza ou estética', name: 'salão de beleza', art: 'um salão de beleza',  video: '01-salao-de-beleza' },
+      { key: 'barbearia', label: '💈 Barbearia', name: 'barbearia', art: 'uma barbearia',  video: '02-barbearia' },
+      { key: 'clinica', label: '🩺 Clínica ou consultório', name: 'clínica', art: 'uma clínica',  video: '03-clinica' },
+      { key: 'pet', label: '🐾 Pet shop', name: 'pet shop', art: 'um pet shop',  video: '04-pet-shop' },
+      { key: 'oficina', label: '🔧 Oficina mecânica', name: 'oficina mecânica', art: 'uma oficina mecânica',  video: '09-oficina-mecanica' },
       { key: 'outro', label: '📅 Outro negócio com agenda', name: 'negócio com agenda', video: '01-salao-de-beleza' },
       { key: 'sem-agenda', label: '🏢 Meu negócio não trabalha com agenda', name: '', video: '' }
     ];
@@ -1293,6 +1294,11 @@
     const maxServices = [
       { key: 'agente', label: '🤖 Agente de IA (atendimento e agendamento)', name: 'Agente de IA',
         intro: 'Nossos agentes atendem seus clientes no WhatsApp e no site 24h, tiram dúvidas e marcam horários seguindo as regras do seu negócio.' },
+      { key: 'pacote', label: '⭐ Pacote site + agente de agendamento', name: 'Pacote site + agente de agendamento',
+        intro: 'No pacote, criamos o site do seu negócio (serviços, fotos, localização e contato) e o agente de IA que marca horários pelo WhatsApp 24h, os dois trabalhando juntos.' },
+      { key: 'site', label: '🌐 Desenvolvimento de site', name: 'Desenvolvimento de site',
+        intro: 'Criamos sites profissionais que mostram seu trabalho, funcionam bem no celular e levam o cliente direto para o seu WhatsApp, com orçamento ou agendamento se você quiser.',
+        ask: 'Que site você precisa? Conta o seu ramo, se já tem site hoje e o que ele deve fazer (mostrar serviços, fazer orçamento, receber contatos, vender).' },
       { key: 'sistema', label: '💻 Sistema sob medida', name: 'Sistema sob medida',
         intro: 'Desenvolvemos sistemas web feitos para a rotina da sua empresa, com cadastro, controle e histórico num só lugar, no lugar de planilhas e anotações.',
         ask: 'O que o sistema precisa fazer? Conta do seu jeito: o que vocês controlam hoje, quem vai usar e onde estão os dados (planilha, papel, outro sistema).' },
@@ -1308,6 +1314,11 @@
     ];
     const maxServiceButtons = maxServices.map(sv => ({ label: sv.label, service: sv }));
 
+    const maxSiteButtons = [
+      { label: '🚫 Ainda não tenho site', value: 'Ainda não tenho site' },
+      { label: '🔄 Tenho, mas quero refazer', value: 'Tenho site, mas quero refazer' },
+      { label: '✅ Tenho e quero manter', value: 'Tenho site e quero manter' }
+    ];
     const maxHowButtons = [
       { label: '📱 Pelo WhatsApp, respondendo na mão', value: 'Pelo WhatsApp, respondendo na mão' },
       { label: '📒 Caderno ou agenda de papel', value: 'Caderno ou agenda de papel' },
@@ -1368,7 +1379,7 @@
 
     function openMaxForProject(projectTitle) {
       maxState.projectInterest = projectTitle;
-      if (!maxState.service) maxState.service = maxServices[1];
+      if (!maxState.service) maxState.service = maxServices.find(x => x.key === 'sistema');
       openMaxChat();
       if (maxState.step === 'ready_or_chat') {
         handleMaxInputText(`Tenho interesse em uma solução parecida com: ${projectTitle}`);
@@ -1378,7 +1389,7 @@
     function resetMaxChat() {
       Object.assign(maxState, {
         step: 'ask_service', service: null, clientName: '', clientCompany: '', clientNeed: '',
-        niche: null, howSchedule: '', volume: '', pain: '', history: []
+        niche: null, howSchedule: '', volume: '', pain: '', siteNow: '', history: []
       });
       document.getElementById('max-messages').innerHTML = '';
       document.getElementById('max-quick-options').innerHTML = '';
@@ -1491,9 +1502,10 @@
     function guessServiceFromText(text) {
       const t = text.toLowerCase();
       if (/agente|atendimento|whatsapp|agenda|agendamento|chatbot|\bbot\b|marcar/.test(t)) return maxServices[0];
-      if (/painel|dashboard|indicador|relat[oó]rio|bi\b|gr[aá]fico/.test(t)) return maxServices[2];
-      if (/sistema|software|aplicativo|\bapp\b|plataforma|site/.test(t)) return maxServices[1];
-      if (/automa|processo|planilha|nota|cobran|repetitiv/.test(t)) return maxServices[3];
+      if (/painel|dashboard|indicador|relat[oó]rio|bi\b|gr[aá]fico/.test(t)) return maxServices.find(x => x.key === 'painel');
+      if (/site|p[aá]gina|landing/.test(t)) return maxServices.find(x => x.key === 'site');
+      if (/sistema|software|aplicativo|\bapp\b|plataforma/.test(t)) return maxServices.find(x => x.key === 'sistema');
+      if (/automa|processo|planilha|nota|cobran|repetitiv/.test(t)) return maxServices.find(x => x.key === 'processo');
       return null;
     }
 
@@ -1516,6 +1528,7 @@
       if (maxState.howSchedule) lines.push(`• *Como agenda hoje:* ${maxState.howSchedule}`);
       if (maxState.volume) lines.push(`• *Volume:* ${maxState.volume}`);
       if (maxState.pain) lines.push(`• *Maior dificuldade:* ${maxState.pain}`);
+      if (maxState.siteNow) lines.push(`• *Site hoje:* ${maxState.siteNow}`);
       const nec = maxState.clientNeed || maxState.projectInterest;
       if (nec && !maxState.pain) lines.push(`• *O que precisa:* ${nec}`);
       if (maxState.origin) lines.push(`• *Origem:* ${maxState.origin}`);
@@ -1613,7 +1626,7 @@
     }
 
     function maxAskSummary(prefix) {
-      const sv = maxState.service || maxServices[4];
+      const sv = maxState.service || maxServices.find(x => x.key === 'outro');
       const ask = maxState.projectInterest
         ? 'Me conta em poucas linhas o que você precisa e o que gostaria de aproveitar desse projeto.'
         : (sv.ask || 'Me conta em poucas linhas o que você precisa.');
@@ -1653,12 +1666,13 @@
     function finishQualification() {
       maxState.step = 'ready_or_chat';
       const n = maxState.niche;
-      maxState.clientNeed = 'Agente de IA para agendamento';
+      const pacote = maxState.service && maxState.service.key === 'pacote';
+      maxState.clientNeed = pacote ? 'Site + agente de agendamento' : 'Agente de IA para agendamento';
       showMaxTyping(() => {
         appendMaxMessage('max', `
-          Entendi, <strong class="text-[#FFD700]">${maxEsc(maxState.clientName)}</strong>! Com o agente de agendamento da Quantum:<br/><br/>
-          ✅ ${maxPainAnswer(maxState.pain)}<br/><br/>
-          👇 Veja um agente funcionando em ${n && n.key !== 'outro' ? 'um(a) <strong>' + maxEsc(n.name) + '</strong>' : 'um negócio com agenda'}:
+          Entendi, <strong class="text-[#FFD700]">${maxEsc(maxState.clientName)}</strong>! ${pacote ? 'Com o pacote site + agente de agendamento da Quantum:' : 'Com o agente de agendamento da Quantum:'}<br/><br/>
+          ${pacote ? '✅ O site mostra seus serviços e leva o cliente direto para marcar horário.<br/>' : ''}✅ ${maxPainAnswer(maxState.pain)}<br/><br/>
+          👇 Veja um agente funcionando em ${n && n.art ? '<strong>' + maxEsc(n.art) + '</strong>' : 'um negócio com agenda'}:
           ${buildMaxDemo(n)}
           <div class="mt-3">O próximo passo é o <strong>Diagnóstico Gratuito</strong>: a gente olha a sua agenda e mostra como o agente ficaria no seu negócio. Já deixei o resumo pronto:</div>
           ${buildWhatsAppHandoffButton()}
@@ -1672,7 +1686,7 @@
       appendMaxMessage('user', text);
 
       if (maxState.step === 'ask_service') {
-        const sv = guessServiceFromText(text) || maxServices[4];
+        const sv = guessServiceFromText(text) || maxServices.find(x => x.key === 'outro');
         maxState.service = sv;
         if (sv.key === 'outro') maxState.clientNeed = text.slice(0, 300);
         maxState.step = 'ask_name';
@@ -1686,7 +1700,7 @@
         maxState.clientCompany = parts.length > 1 ? parts.slice(1).join(' ').trim().slice(0, 60) : '';
         const nm = maxEsc(maxState.clientName);
 
-        if (maxState.service && maxState.service.key === 'agente' && !maxState.projectInterest) {
+        if (maxState.service && (maxState.service.key === 'agente' || maxState.service.key === 'pacote') && !maxState.projectInterest) {
           const guessed = guessNicheFromText(maxState.clientCompany);
           if (guessed) {
             maxState.niche = guessed;
@@ -1756,6 +1770,17 @@
 
       if (maxState.step === 'ask_pain') {
         maxState.pain = text.slice(0, 100);
+        if (maxState.service && maxState.service.key === 'pacote') {
+          maxState.step = 'ask_site';
+          maxAsk(`E sobre o site: <strong>você já tem um hoje?</strong>`, maxSiteButtons);
+          return;
+        }
+        finishQualification();
+        return;
+      }
+
+      if (maxState.step === 'ask_site') {
+        maxState.siteNow = text.slice(0, 80);
         finishQualification();
         return;
       }
