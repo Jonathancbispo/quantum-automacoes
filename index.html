@@ -837,7 +837,7 @@
         </span>
         <button type="button" onclick="event.stopPropagation(); document.getElementById('max-welcome-bubble').classList.add('hidden');" class="text-xs text-gray-400 hover:text-white">✕</button>
       </div>
-      <p class="text-xs text-slate-200 leading-snug">Trabalha com agendamento? Veja em 1 minuto um <strong class="text-white">agente de IA</strong> marcando horários no seu ramo.</p>
+      <p class="text-xs text-slate-200 leading-snug">Agente de IA, sistema sob medida ou painel? Me conta o que você precisa e eu preparo o seu <strong class="text-white">Diagnóstico Gratuito</strong>.</p>
     </div>
 
     <!-- Floating Trigger Button -->
@@ -1250,9 +1250,10 @@
     // =========================================================================
     const maxState = {
       initialized: false,
-      // ask_name -> ask_niche -> ask_how -> ask_volume -> ask_pain -> ready_or_chat
-      // (ou ask_need -> ready_or_chat, para quem não trabalha com agenda)
-      step: 'ask_name',
+      // ask_service -> ask_name -> (agente: ask_niche -> ask_how -> ask_volume -> ask_pain)
+      //                           (demais serviços: ask_company -> ask_summary) -> ready_or_chat
+      step: 'ask_service',
+      service: null,
       clientName: '',
       clientCompany: '',
       clientNeed: '',
@@ -1286,8 +1287,27 @@
       { key: 'pet', label: '🐾 Pet shop', name: 'pet shop', video: '04-pet-shop' },
       { key: 'oficina', label: '🔧 Oficina mecânica', name: 'oficina mecânica', video: '09-oficina-mecanica' },
       { key: 'outro', label: '📅 Outro negócio com agenda', name: 'negócio com agenda', video: '01-salao-de-beleza' },
-      { key: 'sem-agenda', label: '🏢 Não trabalho com agendamento', name: '', video: '' }
+      { key: 'sem-agenda', label: '🏢 Meu negócio não trabalha com agenda', name: '', video: '' }
     ];
+    // Primeira pergunta do Max: qual serviço a pessoa procura
+    const maxServices = [
+      { key: 'agente', label: '🤖 Agente de IA (atendimento e agendamento)', name: 'Agente de IA',
+        intro: 'Nossos agentes atendem seus clientes no WhatsApp e no site 24h, tiram dúvidas e marcam horários seguindo as regras do seu negócio.' },
+      { key: 'sistema', label: '💻 Sistema sob medida', name: 'Sistema sob medida',
+        intro: 'Desenvolvemos sistemas web feitos para a rotina da sua empresa, com cadastro, controle e histórico num só lugar, no lugar de planilhas e anotações.',
+        ask: 'O que o sistema precisa fazer? Conta do seu jeito: o que vocês controlam hoje, quem vai usar e onde estão os dados (planilha, papel, outro sistema).' },
+      { key: 'painel', label: '📊 Painel de indicadores', name: 'Painel de indicadores',
+        intro: 'Montamos painéis que juntam os números da empresa (vendas, financeiro, estoque, atendimento) e se atualizam sozinhos, sem montar relatório na mão.',
+        ask: 'Quais números você quer acompanhar no painel e de onde eles vêm hoje (planilhas, sistema, ERP)?' },
+      { key: 'processo', label: '⚙️ Automação de processos', name: 'Automação de processos',
+        intro: 'Automatizamos tarefas repetitivas: conferência de notas e pedidos, cobrança de fornecedores, relatórios, envio de mensagens e cópia de dados entre sistemas.',
+        ask: 'Qual tarefa toma mais tempo da sua equipe hoje? Conta como ela é feita, passo a passo, e com que frequência.' },
+      { key: 'outro', label: '💬 Outro assunto', name: 'Outro assunto',
+        intro: 'Sem problema, a equipe da Quantum avalia o seu caso.',
+        ask: 'Me conta em poucas linhas o que você precisa.' }
+    ];
+    const maxServiceButtons = maxServices.map(sv => ({ label: sv.label, service: sv }));
+
     const maxHowButtons = [
       { label: '📱 Pelo WhatsApp, respondendo na mão', value: 'Pelo WhatsApp, respondendo na mão' },
       { label: '📒 Caderno ou agenda de papel', value: 'Caderno ou agenda de papel' },
@@ -1348,15 +1368,16 @@
 
     function openMaxForProject(projectTitle) {
       maxState.projectInterest = projectTitle;
+      if (!maxState.service) maxState.service = maxServices[1];
       openMaxChat();
-      if (maxState.step !== 'ask_name') {
+      if (maxState.step === 'ready_or_chat') {
         handleMaxInputText(`Tenho interesse em uma solução parecida com: ${projectTitle}`);
       }
     }
 
     function resetMaxChat() {
       Object.assign(maxState, {
-        step: 'ask_name', clientName: '', clientCompany: '', clientNeed: '',
+        step: 'ask_service', service: null, clientName: '', clientCompany: '', clientNeed: '',
         niche: null, howSchedule: '', volume: '', pain: '', history: []
       });
       document.getElementById('max-messages').innerHTML = '';
@@ -1436,6 +1457,7 @@
     function handleMaxQuickClick(i) {
       const b = maxCurrentButtons[i];
       if (!b) return;
+      if (b.service) { handleMaxService(b.service); return; }
       if (b.niche) { handleMaxNiche(b.niche, b.label); return; }
       handleMaxInputText(b.value);
     }
@@ -1449,11 +1471,30 @@
         appendMaxMessage('max', `
           Olá! 👋 Eu sou o <strong class="text-[#FFD700]">Max</strong>, assistente da <strong>Quantum Automação</strong>.${extraProj}
           <br/><br/>
-          Em 4 perguntas rápidas eu entendo o seu negócio e te mostro um agente de IA funcionando no seu ramo.
-          <br/><br/>
-          Para começar, <strong>qual é o seu nome?</strong>
+          ${maxState.projectInterest ? 'Para começar, <strong>qual é o seu nome?</strong>' : 'Para eu te ajudar do jeito certo: <strong>qual serviço você procura?</strong>'}
         `);
+        if (maxState.projectInterest) { maxState.step = 'ask_name'; renderMaxQuickButtons([]); }
+        else renderMaxQuickButtons(maxServiceButtons);
       }, 500);
+    }
+
+    function handleMaxService(sv) {
+      appendMaxMessage('user', sv.label.replace(/^\S+\s/, ''));
+      maxState.service = sv;
+      maxState.step = 'ask_name';
+      maxAsk(`
+        ${maxEsc(sv.intro)}<br/><br/>
+        Para começar, <strong>qual é o seu nome?</strong>
+      `, []);
+    }
+
+    function guessServiceFromText(text) {
+      const t = text.toLowerCase();
+      if (/agente|atendimento|whatsapp|agenda|agendamento|chatbot|\bbot\b|marcar/.test(t)) return maxServices[0];
+      if (/painel|dashboard|indicador|relat[oó]rio|bi\b|gr[aá]fico/.test(t)) return maxServices[2];
+      if (/sistema|software|aplicativo|\bapp\b|plataforma|site/.test(t)) return maxServices[1];
+      if (/automa|processo|planilha|nota|cobran|repetitiv/.test(t)) return maxServices[3];
+      return null;
     }
 
     function handleMaxUserSubmit(e) {
@@ -1467,14 +1508,16 @@
 
     function buildWhatsAppHandoffButton() {
       const nome = maxState.clientName || 'Visitante';
-      const lines = [`• *Nome:* ${nome}`];
+      const lines = [];
+      if (maxState.service) lines.push(`• *Serviço:* ${maxState.service.name}`);
+      lines.push(`• *Nome:* ${nome}`);
       if (maxState.niche && maxState.niche.name) lines.push(`• *Negócio:* ${maxState.niche.name}${maxState.clientCompany ? ' (' + maxState.clientCompany + ')' : ''}`);
       else if (maxState.clientCompany) lines.push(`• *Empresa/ramo:* ${maxState.clientCompany}`);
       if (maxState.howSchedule) lines.push(`• *Como agenda hoje:* ${maxState.howSchedule}`);
       if (maxState.volume) lines.push(`• *Volume:* ${maxState.volume}`);
       if (maxState.pain) lines.push(`• *Maior dificuldade:* ${maxState.pain}`);
       const nec = maxState.clientNeed || maxState.projectInterest;
-      if (nec && !maxState.pain) lines.push(`• *Objetivo:* ${nec}`);
+      if (nec && !maxState.pain) lines.push(`• *O que precisa:* ${nec}`);
       if (maxState.origin) lines.push(`• *Origem:* ${maxState.origin}`);
       const resumo = `Olá, Quantum Automação! Conversei com o Max no site e quero o meu Diagnóstico Gratuito.\n\n${lines.join('\n')}`;
       const url = 'https://wa.me/5511994617479?text=' + encodeURIComponent(resumo);
@@ -1566,9 +1609,15 @@
       showMaxTyping(() => {
         appendMaxMessage('max', html);
         renderMaxQuickButtons(buttons);
-        const box = document.getElementById('max-messages');
-        box.scrollTop = box.scrollHeight;
       }, 650);
+    }
+
+    function maxAskSummary(prefix) {
+      const sv = maxState.service || maxServices[4];
+      const ask = maxState.projectInterest
+        ? 'Me conta em poucas linhas o que você precisa e o que gostaria de aproveitar desse projeto.'
+        : (sv.ask || 'Me conta em poucas linhas o que você precisa.');
+      maxAsk(`${prefix}<strong>${maxEsc(ask)}</strong>`, []);
     }
 
     function maxNicheButtons() {
@@ -1580,12 +1629,8 @@
       maxState.niche = niche;
       if (niche.key === 'sem-agenda') {
         maxState.niche = null;
-        maxState.step = 'ask_need';
-        maxAsk(`
-          Sem problema! A Quantum também automatiza outras rotinas.<br/><br/>
-          <strong>Qual processo hoje toma mais tempo da sua equipe?</strong><br/>
-          <span class="text-xs text-slate-400">(Escolha abaixo ou escreva do seu jeito.)</span>
-        `, quickNeedButtons);
+        maxState.step = 'ask_company';
+        maxAsk(`Sem problema, o agente também atende, tira dúvidas e vende. <strong>Qual é o nome da sua empresa e o ramo?</strong>`, []);
         return;
       }
       maxState.step = 'ask_how';
@@ -1626,43 +1671,63 @@
     function handleMaxInputText(text) {
       appendMaxMessage('user', text);
 
+      if (maxState.step === 'ask_service') {
+        const sv = guessServiceFromText(text) || maxServices[4];
+        maxState.service = sv;
+        if (sv.key === 'outro') maxState.clientNeed = text.slice(0, 300);
+        maxState.step = 'ask_name';
+        maxAsk(`${maxEsc(sv.intro)}<br/><br/>Para começar, <strong>qual é o seu nome?</strong>`, []);
+        return;
+      }
+
       if (maxState.step === 'ask_name') {
         const parts = text.split(/,| da | do | de | - |\/| empresa /i);
         maxState.clientName = parts[0].trim().slice(0, 40);
         maxState.clientCompany = parts.length > 1 ? parts.slice(1).join(' ').trim().slice(0, 60) : '';
+        const nm = maxEsc(maxState.clientName);
 
-        if (maxState.projectInterest) {
-          maxState.clientNeed = `Solução parecida com o projeto ${maxState.projectInterest}`;
-          maxState.step = 'ready_or_chat';
-          const reply = generateKnowledgeReply(maxState.projectInterest);
-          showMaxTyping(() => {
-            appendMaxMessage('max', `
-              Muito prazer, <strong class="text-[#FFD700]">${maxEsc(maxState.clientName)}</strong>! 👏<br/><br/>
-              ${reply}<br/>
-              Já deixei o resumo pronto para o seu <strong>Diagnóstico Gratuito</strong> no WhatsApp:
-              ${buildWhatsAppHandoffButton()}
-            `);
-            renderMaxQuickButtons(quickNeedButtons);
-          }, 650);
+        if (maxState.service && maxState.service.key === 'agente' && !maxState.projectInterest) {
+          const guessed = guessNicheFromText(maxState.clientCompany);
+          if (guessed) {
+            maxState.niche = guessed;
+            maxState.step = 'ask_how';
+            maxAsk(`Muito prazer, <strong class="text-[#FFD700]">${nm}</strong>! 👏<br/><br/><strong>Como seus clientes marcam horário hoje?</strong>`, maxHowButtons);
+            return;
+          }
+          maxState.step = 'ask_niche';
+          maxAsk(`Muito prazer, <strong class="text-[#FFD700]">${nm}</strong>! 👏<br/><br/><strong>Qual é o seu tipo de negócio?</strong>`, maxNicheButtons());
           return;
         }
 
-        const guessed = guessNicheFromText(maxState.clientCompany);
-        if (guessed) {
-          maxState.niche = guessed;
-          maxState.step = 'ask_how';
-          maxAsk(`
-            Muito prazer, <strong class="text-[#FFD700]">${maxEsc(maxState.clientName)}</strong>! 👏<br/><br/>
-            <strong>Como seus clientes marcam horário hoje?</strong>
-          `, maxHowButtons);
+        if (maxState.clientCompany) {
+          maxState.step = 'ask_summary';
+          maxAskSummary(`Muito prazer, <strong class="text-[#FFD700]">${nm}</strong>! 👏<br/><br/>`);
           return;
         }
+        maxState.step = 'ask_company';
+        maxAsk(`Muito prazer, <strong class="text-[#FFD700]">${nm}</strong>! 👏<br/><br/><strong>Qual é o nome da sua empresa e o ramo?</strong>`, []);
+        return;
+      }
 
-        maxState.step = 'ask_niche';
-        maxAsk(`
-          Muito prazer, <strong class="text-[#FFD700]">${maxEsc(maxState.clientName)}</strong>! 👏<br/><br/>
-          <strong>Qual é o seu tipo de negócio?</strong>
-        `, maxNicheButtons());
+      if (maxState.step === 'ask_company') {
+        maxState.clientCompany = text.slice(0, 80);
+        maxState.step = 'ask_summary';
+        maxAskSummary('Anotado! ');
+        return;
+      }
+
+      if (maxState.step === 'ask_summary') {
+        maxState.clientNeed = text.slice(0, 300);
+        maxState.step = 'ready_or_chat';
+        showMaxTyping(() => {
+          appendMaxMessage('max', `
+            Perfeito, <strong class="text-[#FFD700]">${maxEsc(maxState.clientName)}</strong>! Entendi o que você precisa.<br/><br/>
+            O próximo passo é o <strong>Diagnóstico Gratuito</strong>: a equipe da Quantum analisa o seu caso, sem compromisso, e apresenta a proposta. Já deixei o resumo pronto:
+            ${buildWhatsAppHandoffButton()}
+            <div class="mt-2 text-[11px] text-slate-400">Ficou alguma dúvida? Pode perguntar aqui.</div>
+          `);
+          renderMaxQuickButtons([]);
+        }, 800);
         return;
       }
 
