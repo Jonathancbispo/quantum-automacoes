@@ -1316,11 +1316,11 @@
     // Tabela de preços dos agentes (só os agentes têm preço fixo; o resto é sob orçamento)
     const maxAgentTypes = [
       { key: 'orcamento', label: '🧾 Agente de orçamento', name: 'Agente de orçamento',
-        price: 'R$ 600 de desenvolvimento + R$ 300 por mês de manutenção',
+        price: 'R$ 1.900 de implantação + R$ 490 por mês (preço de lançamento)',
         desc: 'atende pelo WhatsApp, faz as perguntas certas e te entrega o pedido de orçamento organizado',
         ask: 'Que tipo de orçamento seus clientes pedem? Conta o que você vende ou faz e o que precisa saber para orçar.' },
       { key: 'agendamento', label: '📅 Agente de agendamento (com agenda)', name: 'Agente de agendamento',
-        price: 'R$ 800 de desenvolvimento + R$ 400 por mês de manutenção',
+        price: 'R$ 2.900 de implantação + R$ 690 por mês (preço de lançamento)',
         desc: 'marca o horário na sua agenda, confirma o atendimento e lembra o cliente' },
       { key: 'especifico', label: '🛠️ Atendimento específico para a minha demanda', name: 'Agente sob medida',
         price: '', desc: 'feito do zero para o seu jeito de atender',
@@ -1329,9 +1329,10 @@
     const maxAgentTypeButtons = maxAgentTypes.map(a => ({ label: a.label, agentType: a }));
     function maxPriceTable() {
       return `
-        <div class="mt-2 p-3 rounded-xl bg-[#110824] border border-[#a78bfa]/40 text-xs text-slate-200 space-y-2">
-          <div>🧾 <strong>Agente de orçamento:</strong> R$ 600 de desenvolvimento + R$ 300/mês de manutenção</div>
-          <div>📅 <strong>Agente de agendamento (com agenda e confirmação):</strong> R$ 800 de desenvolvimento + R$ 400/mês de manutenção</div>
+        <div class="mt-2 p-3 rounded-xl bg-[#110824] border border-[#FFD700]/50 text-xs text-slate-200 space-y-2">
+          <div class="inline-block px-2 py-0.5 rounded-full bg-[#FFD700]/15 border border-[#FFD700]/40 text-[#FFD700] text-[10px] font-bold">🚀 Preço de lançamento: 5 primeiras vagas</div>
+          <div>📅 <strong>Agente de agendamento (com agenda e confirmação):</strong> <strong class="text-[#FFD700]">R$ 2.900</strong> de implantação + <strong class="text-[#FFD700]">R$ 690/mês</strong><br/><span class="text-slate-400">Depois das 5 vagas: R$ 3.900 + R$ 890/mês</span></div>
+          <div>🧾 <strong>Agente de orçamento:</strong> <strong class="text-[#FFD700]">R$ 1.900</strong> de implantação + <strong class="text-[#FFD700]">R$ 490/mês</strong><br/><span class="text-slate-400">Depois das 5 vagas: R$ 2.700 + R$ 690/mês</span></div>
           <div>🛠️ <strong>Agente específico para a sua demanda:</strong> sob orçamento</div>
           <div class="text-slate-400">Sites, pacote site + agente, sistemas, painéis e automações: sob orçamento.</div>
         </div>
@@ -1522,7 +1523,7 @@
         maxState.step = 'ask_agent_type';
         maxAsk(`
           ${maxEsc(sv.intro)}<br/><br/>
-          Temos dois agentes prontos, com preço fechado:
+          Temos dois agentes prontos, com preço fechado. Estamos em lançamento, com valores especiais para as 5 primeiras empresas:
           ${maxPriceTable()}
           <div class="mt-2"><strong>Qual combina mais com você?</strong></div>
         `, maxAgentTypeButtons);
