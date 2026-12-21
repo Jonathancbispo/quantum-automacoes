@@ -1254,6 +1254,7 @@
       //                           (demais serviços: ask_company -> ask_summary) -> ready_or_chat
       step: 'ask_service',
       service: null,
+      agentType: null,
       clientName: '',
       clientCompany: '',
       clientNeed: '',
@@ -1312,6 +1313,30 @@
         intro: 'Sem problema, a equipe da Quantum avalia o seu caso.',
         ask: 'Me conta em poucas linhas o que você precisa.' }
     ];
+    // Tabela de preços dos agentes (só os agentes têm preço fixo; o resto é sob orçamento)
+    const maxAgentTypes = [
+      { key: 'orcamento', label: '🧾 Agente de orçamento', name: 'Agente de orçamento',
+        price: 'R$ 600 de desenvolvimento + R$ 300 por mês de manutenção',
+        desc: 'atende pelo WhatsApp, faz as perguntas certas e te entrega o pedido de orçamento organizado',
+        ask: 'Que tipo de orçamento seus clientes pedem? Conta o que você vende ou faz e o que precisa saber para orçar.' },
+      { key: 'agendamento', label: '📅 Agente de agendamento (com agenda)', name: 'Agente de agendamento',
+        price: 'R$ 800 de desenvolvimento + R$ 400 por mês de manutenção',
+        desc: 'marca o horário na sua agenda, confirma o atendimento e lembra o cliente' },
+      { key: 'especifico', label: '🛠️ Atendimento específico para a minha demanda', name: 'Agente sob medida',
+        price: '', desc: 'feito do zero para o seu jeito de atender',
+        ask: 'Me conta o que o agente precisa fazer: o que ele responde, o que resolve sozinho e quando passa para você.' }
+    ];
+    const maxAgentTypeButtons = maxAgentTypes.map(a => ({ label: a.label, agentType: a }));
+    function maxPriceTable() {
+      return `
+        <div class="mt-2 p-3 rounded-xl bg-[#110824] border border-[#a78bfa]/40 text-xs text-slate-200 space-y-2">
+          <div>🧾 <strong>Agente de orçamento:</strong> R$ 600 de desenvolvimento + R$ 300/mês de manutenção</div>
+          <div>📅 <strong>Agente de agendamento (com agenda e confirmação):</strong> R$ 800 de desenvolvimento + R$ 400/mês de manutenção</div>
+          <div>🛠️ <strong>Agente específico para a sua demanda:</strong> sob orçamento</div>
+          <div class="text-slate-400">Sites, pacote site + agente, sistemas, painéis e automações: sob orçamento.</div>
+        </div>
+      `;
+    }
     const maxServiceButtons = maxServices.map(sv => ({ label: sv.label, service: sv }));
 
     const maxSiteButtons = [
@@ -1388,8 +1413,8 @@
 
     function resetMaxChat() {
       Object.assign(maxState, {
-        step: 'ask_service', service: null, clientName: '', clientCompany: '', clientNeed: '',
-        niche: null, howSchedule: '', volume: '', pain: '', siteNow: '', history: []
+        step: 'ask_service', service: null, agentType: null, clientName: '', clientCompany: '', clientNeed: '',
+        agentType: null, niche: null, howSchedule: '', volume: '', pain: '', siteNow: '', history: []
       });
       document.getElementById('max-messages').innerHTML = '';
       document.getElementById('max-quick-options').innerHTML = '';
@@ -1469,6 +1494,7 @@
       const b = maxCurrentButtons[i];
       if (!b) return;
       if (b.service) { handleMaxService(b.service); return; }
+      if (b.agentType) { handleMaxAgentType(b.agentType); return; }
       if (b.niche) { handleMaxNiche(b.niche, b.label); return; }
       handleMaxInputText(b.value);
     }
@@ -1492,11 +1518,29 @@
     function handleMaxService(sv) {
       appendMaxMessage('user', sv.label.replace(/^\S+\s/, ''));
       maxState.service = sv;
+      if (sv.key === 'agente') {
+        maxState.step = 'ask_agent_type';
+        maxAsk(`
+          ${maxEsc(sv.intro)}<br/><br/>
+          Temos dois agentes prontos, com preço fechado:
+          ${maxPriceTable()}
+          <div class="mt-2"><strong>Qual combina mais com você?</strong></div>
+        `, maxAgentTypeButtons);
+        return;
+      }
       maxState.step = 'ask_name';
       maxAsk(`
         ${maxEsc(sv.intro)}<br/><br/>
         Para começar, <strong>qual é o seu nome?</strong>
       `, []);
+    }
+
+    function handleMaxAgentType(at) {
+      appendMaxMessage('user', at.label.replace(/^\S+\s/, ''));
+      maxState.agentType = at;
+      maxState.step = 'ask_name';
+      const priceTxt = at.price ? `O ${maxEsc(at.name)} ${maxEsc(at.desc)}: <strong>${maxEsc(at.price)}</strong>.` : `Esse agente é ${maxEsc(at.desc)}, por isso o valor é <strong>sob orçamento</strong>, de acordo com a sua demanda.`;
+      maxAsk(`${priceTxt}<br/><br/>Para começar, <strong>qual é o seu nome?</strong>`, []);
     }
 
     function guessServiceFromText(text) {
@@ -1521,7 +1565,9 @@
     function buildWhatsAppHandoffButton() {
       const nome = maxState.clientName || 'Visitante';
       const lines = [];
-      if (maxState.service) lines.push(`• *Serviço:* ${maxState.service.name}`);
+      if (maxState.service) lines.push(`• *Serviço:* ${maxState.agentType ? maxState.agentType.name : maxState.service.name}`);
+      if (maxState.agentType) lines.push(`• *Valor:* ${maxState.agentType.price || 'sob orçamento'}`);
+      else if (maxState.service) lines.push(`• *Valor:* sob orçamento`);
       lines.push(`• *Nome:* ${nome}`);
       if (maxState.niche && maxState.niche.name) lines.push(`• *Negócio:* ${maxState.niche.name}${maxState.clientCompany ? ' (' + maxState.clientCompany + ')' : ''}`);
       else if (maxState.clientCompany) lines.push(`• *Empresa/ramo:* ${maxState.clientCompany}`);
@@ -1572,8 +1618,9 @@
 
       if (lower.includes('preço') || lower.includes('preco') || lower.includes('valor') || lower.includes('custa') || lower.includes('orçamento') || lower.includes('orcamento')) {
         return `
-          💰 <strong>Sobre valores:</strong><br/>
-          Não trabalhamos com pacote fechado: o valor depende do que o seu negócio precisa. Por isso o primeiro passo é o <strong>Diagnóstico Gratuito</strong>, sem compromisso, em que a gente entende a sua rotina e apresenta a proposta.
+          💰 <strong>Nossos valores:</strong>
+          ${maxPriceTable()}
+          <div class="mt-2">Para os serviços sob orçamento, o primeiro passo é o <strong>Diagnóstico Gratuito</strong>, sem compromisso.</div>
         `;
       }
 
@@ -1626,7 +1673,7 @@
     }
 
     function maxAskSummary(prefix) {
-      const sv = maxState.service || maxServices.find(x => x.key === 'outro');
+      const sv = (maxState.agentType && maxState.agentType.ask) ? maxState.agentType : (maxState.service || maxServices.find(x => x.key === 'outro'));
       const ask = maxState.projectInterest
         ? 'Me conta em poucas linhas o que você precisa e o que gostaria de aproveitar desse projeto.'
         : (sv.ask || 'Me conta em poucas linhas o que você precisa.');
@@ -1667,6 +1714,7 @@
       maxState.step = 'ready_or_chat';
       const n = maxState.niche;
       const pacote = maxState.service && maxState.service.key === 'pacote';
+      if (!pacote && !maxState.agentType) maxState.agentType = maxAgentTypes[1];
       maxState.clientNeed = pacote ? 'Site + agente de agendamento' : 'Agente de IA para agendamento';
       showMaxTyping(() => {
         appendMaxMessage('max', `
@@ -1674,7 +1722,9 @@
           ${pacote ? '✅ O site mostra seus serviços e leva o cliente direto para marcar horário.<br/>' : ''}✅ ${maxPainAnswer(maxState.pain)}<br/><br/>
           👇 Veja um agente funcionando em ${n && n.art ? '<strong>' + maxEsc(n.art) + '</strong>' : 'um negócio com agenda'}:
           ${buildMaxDemo(n)}
-          <div class="mt-3">O próximo passo é o <strong>Diagnóstico Gratuito</strong>: a gente olha a sua agenda e mostra como o agente ficaria no seu negócio. Já deixei o resumo pronto:</div>
+          <div class="mt-3">${pacote
+            ? 'O pacote é <strong>sob orçamento</strong>: no <strong>Diagnóstico Gratuito</strong> a gente olha o seu negócio e envia a proposta do site + agente.'
+            : 'Valor do agente de agendamento: <strong>' + maxEsc(maxAgentTypes[1].price) + '</strong>. No WhatsApp a equipe da Quantum confirma os detalhes da sua agenda e combina o início.'} Já deixei o resumo pronto:</div>
           ${buildWhatsAppHandoffButton()}
           <div class="mt-2 text-[11px] text-slate-400">Ficou alguma dúvida? Pode perguntar aqui.</div>
         `);
@@ -1686,11 +1736,25 @@
       appendMaxMessage('user', text);
 
       if (maxState.step === 'ask_service') {
+        if (/pre[cç]o|valor|quanto custa|custa quanto|or[cç]amento/i.test(text) && !guessServiceFromText(text.replace(/or[cç]amento/ig, ''))) {
+          maxAsk(`💰 <strong>Nossos valores:</strong>${maxPriceTable()}<div class="mt-2"><strong>Qual serviço você procura?</strong></div>`, maxServiceButtons);
+          return;
+        }
         const sv = guessServiceFromText(text) || maxServices.find(x => x.key === 'outro');
         maxState.service = sv;
         if (sv.key === 'outro') maxState.clientNeed = text.slice(0, 300);
         maxState.step = 'ask_name';
         maxAsk(`${maxEsc(sv.intro)}<br/><br/>Para começar, <strong>qual é o seu nome?</strong>`, []);
+        return;
+      }
+
+      if (maxState.step === 'ask_agent_type') {
+        const t = text.toLowerCase();
+        const at = /agend|hor[aá]rio|agenda|marcar/.test(t) ? maxAgentTypes[1] : (/or[cç]amento/.test(t) ? maxAgentTypes[0] : maxAgentTypes[2]);
+        maxState.agentType = at;
+        if (at.key === 'especifico') maxState.clientNeed = text.slice(0, 300);
+        maxState.step = 'ask_name';
+        maxAsk(`${at.price ? 'O ' + maxEsc(at.name) + ' custa <strong>' + maxEsc(at.price) + '</strong>.' : 'Esse caso fica <strong>sob orçamento</strong>.'}<br/><br/>Para começar, <strong>qual é o seu nome?</strong>`, []);
         return;
       }
 
@@ -1700,7 +1764,8 @@
         maxState.clientCompany = parts.length > 1 ? parts.slice(1).join(' ').trim().slice(0, 60) : '';
         const nm = maxEsc(maxState.clientName);
 
-        if (maxState.service && (maxState.service.key === 'agente' || maxState.service.key === 'pacote') && !maxState.projectInterest) {
+        const agendaFlow = maxState.service && !maxState.projectInterest && (maxState.service.key === 'pacote' || (maxState.service.key === 'agente' && (!maxState.agentType || maxState.agentType.key === 'agendamento')));
+        if (agendaFlow) {
           const guessed = guessNicheFromText(maxState.clientCompany);
           if (guessed) {
             maxState.niche = guessed;
@@ -1736,7 +1801,9 @@
         showMaxTyping(() => {
           appendMaxMessage('max', `
             Perfeito, <strong class="text-[#FFD700]">${maxEsc(maxState.clientName)}</strong>! Entendi o que você precisa.<br/><br/>
-            O próximo passo é o <strong>Diagnóstico Gratuito</strong>: a equipe da Quantum analisa o seu caso, sem compromisso, e apresenta a proposta. Já deixei o resumo pronto:
+            ${maxState.agentType && maxState.agentType.price
+              ? 'Valor do ' + maxEsc(maxState.agentType.name) + ': <strong>' + maxEsc(maxState.agentType.price) + '</strong>. No WhatsApp a equipe da Quantum confirma os detalhes e combina o início.'
+              : 'Esse serviço é <strong>sob orçamento</strong>: no <strong>Diagnóstico Gratuito</strong> a equipe da Quantum analisa o seu caso, sem compromisso, e envia a proposta.'} Já deixei o resumo pronto:
             ${buildWhatsAppHandoffButton()}
             <div class="mt-2 text-[11px] text-slate-400">Ficou alguma dúvida? Pode perguntar aqui.</div>
           `);
