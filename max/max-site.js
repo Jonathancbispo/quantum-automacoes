@@ -9,7 +9,13 @@ const WHATSAPP = '5511994617479';
 // Vídeo de demonstração (pasta agentes/) para os nichos que têm um.
 const VIDEOS = { salao: '01-salao-de-beleza', barbearia: '02-barbearia', clinica: '03-clinica', pet: '04-pet-shop', oficina: '09-oficina-mecanica' };
 
-const estado = { iniciado: false, historico: [], dados: null, projeto: '', origem: '', encerrada: false, ocupado: false };
+const estado = { iniciado: false, historico: [], dados: null, projeto: '', origem: '', encerrada: false, ocupado: false,
+  // Primeiro contato: antes do roteiro, o Max pergunta o nome da pessoa e o da empresa.
+  nome: '', empresa: '', etapa: '', primeira: null };
+const APRESENTACAO = 'Oi! Sou o Max, assistente virtual da Quantum Automação.';
+const PEDIR_NOME = 'Antes de começar, qual é o seu nome?';
+const pedirEmpresa = (nome) => `Prazer, ${nome}! E qual é o nome da sua empresa?`;
+const primeiroNome = (t) => t.trim().split(/\s+/)[0].replace(/^./, (c) => c.toUpperCase());
 
 // Origem do visitante (anúncio, Instagram etc.), lida dos parâmetros UTM do link
 try {
@@ -91,6 +97,8 @@ function demo(segmento) {
 function resumoWhatsApp() {
   const d = estado.dados || {};
   const linhas = [];
+  if (estado.nome) linhas.push(`• *Nome:* ${estado.nome}`);
+  if (estado.empresa) linhas.push(`• *Empresa:* ${estado.empresa}`);
   if (d.segmento) linhas.push(`• *Negócio:* ${d.segmento}`);
   if (d.necessidade) linhas.push(`• *O que precisa:* ${d.necessidade}`);
   if (d.atendimento) linhas.push(`• *Como quer o atendimento:* ${d.atendimento}`);
@@ -107,10 +115,32 @@ function resumoWhatsApp() {
       <span>💬 Continuar no WhatsApp com a Quantum</span></a></div>`;
 }
 
-async function enviar(texto, { oculta = false } = {}) {
+// Coleta o nome e a empresa. Essas respostas não entram no roteiro, só no resumo do WhatsApp.
+async function identificar(texto) {
+  estado.ocupado = true;
+  balao('cliente', texto);
+  opcoes([]);
+  const parar = digitando();
+  await new Promise((ok) => setTimeout(ok, 550));
+  parar();
+  estado.ocupado = false;
+  if (estado.etapa === 'nome') {
+    estado.nome = texto.slice(0, 80);
+    estado.etapa = 'empresa';
+    balao('max', formatar(pedirEmpresa(primeiroNome(texto))));
+    return;
+  }
+  estado.empresa = texto.slice(0, 80);
+  estado.etapa = '';
+  const { texto: primeira, oculta } = estado.primeira;
+  estado.primeira = null;
+  enviar(primeira, { oculta, jaMostrada: true, jaApresentado: true });
+}
+
+async function enviar(texto, { oculta = false, jaMostrada = false, jaApresentado = false } = {}) {
   if (estado.ocupado || estado.encerrada || !texto) return;
   estado.ocupado = true;
-  if (!oculta) balao('cliente', texto);
+  if (!oculta && !jaMostrada) balao('cliente', texto);
   estado.historico.push({ autor: 'cliente', texto, oculta });
   opcoes([]);
   const parar = digitando();
@@ -123,6 +153,8 @@ async function enviar(texto, { oculta = false } = {}) {
   await new Promise((ok) => setTimeout(ok, 550));
   parar();
   estado.dados = r.dados || estado.dados;
+  // O Max já se apresentou ao pedir o nome: troca a saudação do roteiro por um agradecimento.
+  if (jaApresentado) r.resposta = `Obrigado, ${primeiroNome(estado.nome)}! ${r.resposta.replace(/^Oi[^!]*! Sou o Max, assistente virtual da Quantum Automação\.\s*/, '')}`.trim();
   const texto2 = [r.resposta, r.pergunta].filter(Boolean).join('\n\n');
   estado.historico.push({ autor: 'ia', texto: texto2, menu: r.menu });
   let html = formatar(texto2);
@@ -138,7 +170,14 @@ async function enviar(texto, { oculta = false } = {}) {
 
 function comecar() {
   estado.iniciado = true;
-  enviar(estado.projeto ? `Tenho interesse em um sistema parecido com: ${estado.projeto}` : 'Oi', { oculta: !estado.projeto });
+  const texto = estado.projeto ? `Tenho interesse em um sistema parecido com: ${estado.projeto}` : 'Oi';
+  // Já sabe o nome e a empresa (por exemplo, depois de recomeçar): segue direto para o roteiro.
+  if (estado.nome && estado.empresa) { enviar(texto, { oculta: !estado.projeto }); return; }
+  if (estado.projeto) balao('cliente', texto);
+  estado.primeira = { texto, oculta: !estado.projeto };
+  estado.etapa = 'nome';
+  balao('max', formatar(`${APRESENTACAO} ${PEDIR_NOME}`));
+  if (matchMedia('(pointer: fine)').matches) setTimeout(() => $('max-input')?.focus(), 200);
 }
 
 function openMaxChat() {
@@ -161,7 +200,7 @@ function toggleMaxChat() {
   else closeMaxChat();
 }
 function resetMaxChat() {
-  Object.assign(estado, { historico: [], dados: null, encerrada: false, ocupado: false });
+  Object.assign(estado, { historico: [], dados: null, encerrada: false, ocupado: false, etapa: '', primeira: null });
   $('max-messages').replaceChildren();
   opcoes([]);
   comecar();
@@ -170,6 +209,7 @@ function openMaxForProject(titulo) {
   if (!estado.iniciado) { estado.projeto = titulo; openMaxChat(); return; }
   estado.projeto = titulo;
   openMaxChat();
+  if (estado.etapa) { estado.primeira = { texto: `Tenho interesse em um sistema parecido com: ${titulo}`, oculta: false }; return; }
   if (estado.encerrada) resetMaxChat();
   else enviar(`Tenho interesse em um sistema parecido com: ${titulo}`);
 }
@@ -179,6 +219,7 @@ function handleMaxUserSubmit(e) {
   const t = inp.value.trim();
   if (!t) return;
   inp.value = '';
+  if (estado.etapa) { if (!estado.ocupado) identificar(t); return; }
   if (estado.encerrada) { balao('cliente', t); balao('max', `Para continuar, fale com a equipe no WhatsApp ou toque em ↺ para recomeçar.${resumoWhatsApp()}`); return; }
   enviar(t.slice(0, 1000));
 }
