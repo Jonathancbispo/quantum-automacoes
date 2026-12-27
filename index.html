@@ -1032,13 +1032,43 @@
           { image: './portfolio/andressa-3.png', title: 'Vitrine Visual de Trabalhos Reais', subtitle: 'Galeria elegante que mostra a qualidade do seu atendimento e gera desejo imediato' },
           { image: './portfolio/andressa-4.png', title: 'Avaliações 5 Estrelas e Pedido no WhatsApp', subtitle: 'Prova social do Google e envio do orçamento completo direto para o seu celular' },
         ]
+      },
+      {
+        id: 'buscaclientes',
+        grupo: 'vendas',
+        title: 'Busca de clientes — Prospecção por Nicho e Região',
+        category: 'Sistema de Prospecção & Vendas',
+        badge: 'PROSPECÇÃO ORGANIZADA NO CELULAR',
+        fullDesc: 'Encontre empresas para prospectar pelo nicho e pela região, do bairro à capital. O app mostra a zona de cada empresa, aponta quem ainda não tem site, organiza o funil e abre o WhatsApp com a mensagem pronta para você conferir e enviar. Quem pede para não receber contato fica bloqueado de vez, seguindo a LGPD.',
+        liveUrl: '#portfolio',
+        videoUrl: './portfolio/buscaclientes.webm',
+        posterUrl: './portfolio/buscaclientes-1.png',
+        icon: 'map-pin',
+        semNarracao: true,
+        metrics: [
+          { label: 'Busca', value: 'Nicho e Região' },
+          { label: 'Contato', value: '1 Toque no WhatsApp' },
+          { label: 'Privacidade', value: 'Seguindo a LGPD' },
+        ],
+        highlights: [
+          'Busca por nicho da lista ou escrito à mão, por nome da empresa, zona, bairro e raio em km',
+          'Funil com etapas, anotações e aviso para retomar quem disse "agora não" em 3, 6 ou 12 meses',
+          'Feito seguindo a LGPD: só dados públicos de empresas, contato um a um e sem disparo em massa',
+        ],
+        slides: [
+          { image: './portfolio/buscaclientes-1.png', title: 'Busca por Nicho e Região', subtitle: 'Escolha o ramo e o lugar: cidade, zona, bairro ou raio em km' },
+          { image: './portfolio/buscaclientes-2.png', title: 'Onde Fica Cada Empresa', subtitle: 'A lista mostra zona, bairro e quem ainda não tem site' },
+          { image: './portfolio/buscaclientes-3.png', title: 'Funil de Prospecção no Celular', subtitle: 'Etapas, anotações e lembrete para retomar no momento certo' },
+          { image: './portfolio/buscaclientes-4.png', title: 'Mensagem Pronta, Envio Consciente', subtitle: 'O texto se adapta a cada empresa e você confere antes de enviar' },
+        ]
       }
     ];
 
     const portfolioCategories = [
       { id: 'gestao', name: 'Gestão, compras e auditoria', sub: 'Sistemas que conferem notas, pedidos e reembolsos com IA', icon: 'bar-chart-3' },
       { id: 'produtividade', name: 'Produtividade e projetos', sub: 'Metas, planejamento e equipe com um mentor de IA', icon: 'brain-circuit' },
-      { id: 'sites', name: 'Sites e agendamento online', sub: 'Sites que atraem clientes, fazem orçamento e agendam', icon: 'globe' }
+      { id: 'sites', name: 'Sites e agendamento online', sub: 'Sites que atraem clientes, fazem orçamento e agendam', icon: 'globe' },
+      { id: 'vendas', name: 'Vendas e prospecção', sub: 'Sistemas que acham clientes e organizam o funil', icon: 'target' }
     ];
     let portfolioActiveCat = null;
 
@@ -1086,7 +1116,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-1.5 bg-[#0A0A0A] p-1 rounded-xl border border-[#6B2FBE]/20">
-                <button onclick="switchMode('${p.id}', 'video')" id="btn-video-${p.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#6B2FBE] text-white cursor-pointer">Vídeo Narrado</button>
+                <button onclick="switchMode('${p.id}', 'video')" id="btn-video-${p.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#6B2FBE] text-white cursor-pointer">${p.semNarracao ? 'Vídeo' : 'Vídeo Narrado'}</button>
                 <button onclick="switchMode('${p.id}', 'slides')" id="btn-slides-${p.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-400 hover:text-white cursor-pointer">Ver Telas</button>
               </div>
             </div>
@@ -1095,9 +1125,9 @@
             <div class="relative aspect-video bg-[#07050c] overflow-hidden border-b border-[#6B2FBE]/15">
               <div id="video-wrap-${p.id}" class="w-full h-full relative">
                 <video id="vid-${p.id}" src="${p.videoUrl}" poster="${p.posterUrl}" controls muted loop playsinline preload="none" class="w-full h-full object-cover"></video>
-                <button onclick="toggleAudio('${p.id}')" id="audio-btn-${p.id}" class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-lg bg-[#0A0A0A]/90 hover:bg-[#6B2FBE] text-white border border-[#FFD700]/60 transition cursor-pointer">
+                ${p.semNarracao ? '' : `<button onclick="toggleAudio('${p.id}')" id="audio-btn-${p.id}" class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-lg bg-[#0A0A0A]/90 hover:bg-[#6B2FBE] text-white border border-[#FFD700]/60 transition cursor-pointer">
                   <span>🔊 Ouvir Apresentação</span>
-                </button>
+                </button>`}
               </div>
               <div id="slide-wrap-${p.id}" class="w-full h-full relative hidden">
                 <img id="slide-img-${p.id}" src="${p.slides[0].image}" alt="Tela do sistema ${p.title}: ${p.slides[0].title}" loading="lazy" class="w-full h-full object-cover object-top" />
